@@ -640,10 +640,19 @@ export default function App() {
 
   // Landlord tool: Clear all listings to start completely fresh
   const handleClearAllListings = () => {
-    propertiesList.forEach(p => deleteProperty(p.id).catch(console.error));
-    setPropertiesList([]);
-    setSelectedProperty(null);
-    logActivity("Cleared all listings", "All listings removed", "clear");
+    showNotif({
+      type: "error",
+      title: "🗑 Clear All Listings?",
+      message: "This will permanently delete ALL property listings from the database. This cannot be undone.",
+      confirmLabel: "Yes, Clear All",
+      cancelLabel: "Cancel",
+      onConfirm: () => {
+        propertiesList.forEach(p => deleteProperty(p.id).catch(console.error));
+        setPropertiesList([]);
+        setSelectedProperty(null);
+        logActivity("Cleared all listings", "All listings removed", "clear");
+      },
+    });
   };
 
   // Handle Login and Signup submission
