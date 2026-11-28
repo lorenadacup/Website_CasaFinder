@@ -78,6 +78,22 @@ export default function PropertyCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
 
+        {/* Full Overlay — shown when availableSlots === 0 */}
+        {property.availableSlots === 0 && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/70 backdrop-blur-[2px] z-10">
+            <div className="flex flex-col items-center gap-1.5">
+              <div className="w-10 h-10 rounded-full bg-red-600/90 border-2 border-red-400 flex items-center justify-center shadow-lg shadow-red-900/50">
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </div>
+              <span className="text-white font-black text-xs tracking-widest uppercase drop-shadow-lg">
+                No Vacancy
+              </span>
+            </div>
+          </div>
+        )}
+
         {/* Availability Badge */}
         {property.availableSlots != null && (
           <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
