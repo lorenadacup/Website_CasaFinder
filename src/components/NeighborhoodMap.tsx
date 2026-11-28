@@ -167,6 +167,7 @@ export default function NeighborhoodMap({
     loadBarangayPolygonsFromDB().then(setBarangayPolygons).catch(console.error);
   }, []);
   const [highlightedBarangayId, setHighlightedBarangayId] = useState<string | null>(null);
+  const [isBoundaryEditorOpen, setIsBoundaryEditorOpen] = useState(false);
   // System box state
   const [systemTab, setSystemTab] = useState<"edit" | "add">("edit");
   const [newSchoolName, setNewSchoolName] = useState("");
@@ -845,19 +846,21 @@ export default function NeighborhoodMap({
         scrollToAddSectionSystemBox={scrollToAddSectionSystemBox}
       />
 
-      {/* Street Info Panel */}
-      <StreetInfoPanel
-        clickedStreet={clickedStreet}
-        setClickedStreet={setClickedStreet}
-        isPropertyCardDismissed={isPropertyCardDismissed}
-        setIsPropertyCardDismissed={setIsPropertyCardDismissed}
-        selectedProperty={selectedProperty}
-        copySuccessMsg={copySuccessMsg}
-        setCopySuccessMsg={setCopySuccessMsg}
-        panToArea={panToArea}
-        getMatchScore={getMatchScore}
-        onOpenDetails={onOpenDetails}
-      />
+      {/* Street Info Panel — hidden when boundary editor is open */}
+      {!isBoundaryEditorOpen && (
+        <StreetInfoPanel
+          clickedStreet={clickedStreet}
+          setClickedStreet={setClickedStreet}
+          isPropertyCardDismissed={isPropertyCardDismissed}
+          setIsPropertyCardDismissed={setIsPropertyCardDismissed}
+          selectedProperty={selectedProperty}
+          copySuccessMsg={copySuccessMsg}
+          setCopySuccessMsg={setCopySuccessMsg}
+          panToArea={panToArea}
+          getMatchScore={getMatchScore}
+          onOpenDetails={onOpenDetails}
+        />
+      )}
 
       {/* Barangay Boundary System — render only, no editor UI */}
       <BarangayBoundarySystem
@@ -873,6 +876,7 @@ export default function NeighborhoodMap({
           barangayPolygons={barangayPolygons}
           setBarangayPolygons={setBarangayPolygons}
           mapReady={mapReady}
+          onOpenChange={setIsBoundaryEditorOpen}
         />
       )}
 

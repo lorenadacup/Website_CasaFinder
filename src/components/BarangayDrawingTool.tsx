@@ -38,6 +38,7 @@ interface BarangayDrawingToolProps {
   barangayPolygons: BarangayPolygonsMap;
   setBarangayPolygons: React.Dispatch<React.SetStateAction<BarangayPolygonsMap>>;
   mapReady: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -47,6 +48,7 @@ export default function BarangayDrawingTool({
   barangayPolygons,
   setBarangayPolygons,
   mapReady,
+  onOpenChange,
 }: BarangayDrawingToolProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -64,6 +66,12 @@ export default function BarangayDrawingTool({
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3000);
+  };
+
+  // Notify parent when editor opens/closes
+  const toggleOpen = (val: boolean) => {
+    setIsOpen(val);
+    onOpenChange?.(val);
   };
 
   const selectedId = normalizeBarangayId(selectedBarangay);
@@ -258,7 +266,7 @@ export default function BarangayDrawingTool({
             <span className="text-xs font-bold text-amber-400 uppercase tracking-wide">🗺️ Boundary Editor</span>
             <button
               type="button"
-              onClick={() => { setIsOpen(false); handleClear(); }}
+              onClick={() => { toggleOpen(false); handleClear(); }}
               className="text-stone-400 hover:text-white text-xs cursor-pointer"
             >✕</button>
           </div>
@@ -388,7 +396,7 @@ export default function BarangayDrawingTool({
       {/* Toggle button */}
       <button
         type="button"
-        onClick={() => setIsOpen(prev => !prev)}
+        onClick={() => toggleOpen(!isOpen)}
         title="Barangay Boundary Editor (Admin)"
         className={`w-10 h-10 rounded-xl shadow-xl flex items-center justify-center text-lg transition-all active:scale-95 border ${
           isOpen
