@@ -256,6 +256,7 @@ export function dbToAppProperty(row: any): Property {
     approvalStatus: row.approval_status || 'pending',
     rejectionReason: row.rejection_reason || '',
     availableSlots: row.available_slots ?? null,
+    locationPinned: row.location_pinned ?? false,
   };
 }
 
@@ -292,6 +293,7 @@ export function appPropertyToDb(p: Property) {
     approval_status: p.approvalStatus || 'pending',
     rejection_reason: p.rejectionReason || '',
     available_slots: p.availableSlots ?? null,
+    location_pinned: p.locationPinned ?? false,
   };
 }
 

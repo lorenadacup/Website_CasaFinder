@@ -929,6 +929,16 @@ export default function PropertyModal({
                   <MapPin className="h-4 w-4 text-pink-500 shrink-0" />
                   <span>{property.address}, {property.city} ({property.neighborhood})</span>
                 </p>
+                {property.locationPinned === false && (
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 w-fit">
+                    <span className="text-amber-500 text-sm">📍</span>
+                    <span className="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                      {isTagalog
+                        ? "Hindi pa naka-pin ng eksaktong lokasyon. Approximate location lang ang ipinapakita sa mapa."
+                        : "Exact location not set. Map shows approximate barangay location only."}
+                    </span>
+                  </div>
+                )}
                 {onViewOnMap && (
                   <button
                     type="button"

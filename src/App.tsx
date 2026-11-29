@@ -18,6 +18,7 @@ import {
 } from "./utils/db";
 import NeighborhoodMap from "./components/NeighborhoodMap";
 import { PostingLocationMap, getNeighborhoodDefaultLatLng } from "./components/PostingLocationMap";
+import { normalizeBarangayId, loadBarangayPolygons } from "./components/BarangayBoundarySystem";
 import LoadingSpinner, { LoadingOverlay, CardSkeleton } from "./components/LoadingSpinner";
 import AppNotification, { type NotifOptions } from "./components/AppNotification";
 import NavInfoModal, { type NavInfoSection } from "./components/NavInfoModal";
@@ -1458,14 +1459,32 @@ export default function App() {
     // Parse coordinates if landlord selected pin or used GPS on Map
     let finalLat = 13.9232;
     let finalLng = 122.1014;
+    let locationPinned = false;
 
     if (newCustomLat !== null && newCustomLng !== null) {
+      // Landlord set an exact pin
       finalLat = newCustomLat;
       finalLng = newCustomLng;
+      locationPinned = true;
     } else {
-      const defaultCoords = getNeighborhoodDefaultLatLng(newNeighborhood);
-      finalLat = defaultCoords[0];
-      finalLng = defaultCoords[1];
+      // No pin set — try to use boundary centroid of selected barangay
+      const barangayId = normalizeBarangayId(newNeighborhood);
+      const polygons = loadBarangayPolygons();
+      const polygon = polygons[barangayId];
+      if (polygon && polygon.vertices.length >= 3) {
+        // Compute centroid of boundary polygon
+        const sumLat = polygon.vertices.reduce((s, v) => s + v[0], 0);
+        const sumLng = polygon.vertices.reduce((s, v) => s + v[1], 0);
+        finalLat = sumLat / polygon.vertices.length;
+        finalLng = sumLng / polygon.vertices.length;
+        locationPinned = false; // centroid — not an exact pin
+      } else {
+        // No boundary available — use neighborhood default
+        const defaultCoords = getNeighborhoodDefaultLatLng(newNeighborhood);
+        finalLat = defaultCoords[0];
+        finalLng = defaultCoords[1];
+        locationPinned = false;
+      }
     }
 
     const currentLandlordObj = registeredUsers.find((u) => u.username === userSession?.username);
@@ -1508,6 +1527,7 @@ export default function App() {
       landlordFacebook: (currentLandlordObj as any)?.facebook || "",
       approvalStatus: userSession?.role === "admin" ? "approved" : "pending",
       availableSlots: newBeds,
+      locationPinned,
       landlordPermits: landlordPermitNo ? {
         businessPermit: landlordPermitNo.startsWith("BP-") ? landlordPermitNo : `BP-GMC-${landlordPermitNo}`
       } : undefined

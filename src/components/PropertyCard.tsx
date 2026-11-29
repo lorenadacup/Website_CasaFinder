@@ -176,6 +176,16 @@ export default function PropertyCard({
           {property.title}
         </h3>
 
+        {/* No exact pin warning */}
+        {property.locationPinned === false && (
+          <div className="flex items-center gap-1 mb-2 px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 w-fit">
+            <span className="text-amber-500 text-[10px]">📍</span>
+            <span className="text-[9px] sm:text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+              {language === "tagalog" ? "Approximate location" : "Approximate location"}
+            </span>
+          </div>
+        )}
+
         <p className="hidden sm:block mb-4 line-clamp-2 text-[11px] sm:text-xs leading-relaxed text-stone-600 dark:text-stone-400 font-normal">
           {property.description}
         </p>

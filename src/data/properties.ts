@@ -57,6 +57,7 @@ export interface Property {
   approvalStatus?: 'pending' | 'approved' | 'rejected';
   rejectionReason?: string;
   availableSlots?: number | null;
+  locationPinned?: boolean;
 }
 
 export const properties: Property[] = [
