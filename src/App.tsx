@@ -2402,9 +2402,14 @@ export default function App() {
           <button
             type="button"
             onClick={isGuest ? () => setUserSession(null) : () => handleOpenProfileTab("profile")}
-            className="bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-stone-900 font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-1.5 rounded-lg transition-all active:scale-95 shadow-md shadow-amber-500/40 flex items-center gap-1.5 max-w-[100px] sm:max-w-none truncate"
+            className="bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-stone-900 font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-1.5 rounded-lg transition-all active:scale-95 shadow-md shadow-amber-500/40 flex items-center gap-1.5 max-w-[80px] sm:max-w-none truncate"
           >
-            {isGuest ? "Sign In" : userSession.name}
+            {isGuest ? "Sign In" : (
+              <>
+                <span className="sm:hidden truncate">{userSession.name.split(" ")[0]}</span>
+                <span className="hidden sm:inline truncate">{userSession.name}</span>
+              </>
+            )}
           </button>
         </div>
       </nav>
