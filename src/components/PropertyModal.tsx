@@ -602,7 +602,7 @@ export default function PropertyModal({
         <div className="flex md:hidden flex-col w-full max-h-[90vh] bg-white dark:bg-stone-900 overflow-hidden">
           {/* Mobile Header Banner */}
           <div className="p-3.5 pt-safe border-b border-stone-200 dark:border-stone-800 bg-stone-50/90 dark:bg-stone-850/90 pr-10" style={{ paddingTop: 'max(0.875rem, env(safe-area-inset-top))' }}>
-            <div className="flex items-center gap-1.5 flex-wrap mb-1">
+            <div className="flex items-center gap-1.5 mb-1">
               <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
                 {property.type}
               </span>
