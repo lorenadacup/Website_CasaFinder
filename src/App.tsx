@@ -2536,10 +2536,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowMapPage(true)}
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl py-2 px-3.5 sm:px-4 text-xs font-bold hover:from-blue-700 hover:to-indigo-700 transition-all flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer w-full sm:w-auto justify-center active:scale-95"
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl py-1.5 px-3 sm:py-2 sm:px-3.5 sm:px-4 text-xs font-bold hover:from-blue-700 hover:to-indigo-700 transition-all flex items-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer w-auto justify-center active:scale-95"
             >
-              <MapPin className="h-4 w-4" />
-              {t("tabMap")}
+              <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">{t("tabMap")}</span>
+              <span className="sm:hidden">Map 🗺️</span>
             </button>
           </div>
         </div>
@@ -2788,14 +2789,14 @@ export default function App() {
           <div className="bg-[#0f1117] border border-white/10 rounded-2xl shadow-xl mb-5 overflow-hidden">
 
             {/* Header */}
-            <div className="px-5 pt-5 pb-4 border-b border-white/10 flex items-center justify-between flex-wrap gap-3">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl">
-                  <ShieldCheck className="h-5 w-5 text-amber-400" />
+            <div className="px-3 sm:px-5 pt-3 sm:pt-5 pb-3 sm:pb-4 border-b border-white/10 flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="p-2 bg-amber-500/10 border border-amber-500/20 rounded-xl">
+                  <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white text-sm leading-tight">Admin Control Center</h3>
-                  <p className="text-[11px] text-stone-400 mt-0.5">Manage listings and landlord accounts for CasaFinder Gumaca</p>
+                  <h3 className="font-bold text-white text-xs sm:text-sm leading-tight">Admin Control Center</h3>
+                  <p className="text-[10px] text-stone-400 mt-0.5 hidden sm:block">Manage listings and landlord accounts for CasaFinder Gumaca</p>
                 </div>
               </div>
               {/* View switcher pill */}
@@ -2826,34 +2827,34 @@ export default function App() {
             </div>
 
             {adminView === "listings" && (
-              <div className="p-4 space-y-4">
+              <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
                 {/* Stats row */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-4 sm:grid-cols-4 gap-2">
                   {[
                     { label: "Pending", count: propertiesList.filter(p => p.approvalStatus === "pending").length, color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20", filter: "pending" as const },
                     { label: "Approved", count: propertiesList.filter(p => p.approvalStatus === "approved" || !p.approvalStatus).length, color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20", filter: "approved" as const },
                     { label: "Rejected", count: propertiesList.filter(p => p.approvalStatus === "rejected").length, color: "text-red-400", bg: "bg-red-500/10 border-red-500/20", filter: "rejected" as const },
-                    { label: "All Listings", count: propertiesList.length, color: "text-stone-300", bg: "bg-white/5 border-white/10", filter: "all" as const },
+                    { label: "All", count: propertiesList.length, color: "text-stone-300", bg: "bg-white/5 border-white/10", filter: "all" as const },
                   ].map(s => (
                     <button
                       key={s.filter}
                       type="button"
                       onClick={() => setAdminTabFilter(s.filter)}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${s.bg} ${adminTabFilter === s.filter ? "ring-2 ring-white/20 scale-[1.02]" : "hover:brightness-125"}`}
+                      className={`p-2 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${s.bg} ${adminTabFilter === s.filter ? "ring-2 ring-white/20 scale-[1.02]" : "hover:brightness-125"}`}
                     >
-                      <p className={`text-2xl font-black leading-none ${s.color}`}>{s.count}</p>
-                      <p className="text-[11px] text-stone-400 font-semibold mt-1">{s.label}</p>
+                      <p className={`text-lg sm:text-2xl font-black leading-none ${s.color}`}>{s.count}</p>
+                      <p className="text-[9px] sm:text-[11px] text-stone-400 font-semibold mt-1">{s.label}</p>
                     </button>
                   ))}
                 </div>
 
                 {/* Tools row */}
                 <div className="flex items-center gap-2 pt-1 border-t border-white/10">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 mr-1">Tools:</p>
-                  <button type="button" onClick={handleSeedListings} className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500 mr-1 hidden sm:block">Tools:</p>
+                  <button type="button" onClick={handleSeedListings} className="px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20">
                     🌱 Seed Demo
                   </button>
-                  <button type="button" onClick={handleClearAllListings} className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20">
+                  <button type="button" onClick={handleClearAllListings} className="px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20">
                     🗑️ Clear All
                   </button>
                 </div>
