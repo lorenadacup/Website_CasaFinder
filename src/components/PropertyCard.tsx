@@ -94,10 +94,10 @@ export default function PropertyCard({
           </div>
         )}
 
-        {/* Availability Badge */}
+        {/* Availability Badge — top right on desktop, top right on mobile */}
         {property.availableSlots != null && (
-          <div className="absolute bottom-2 right-2 sm:top-2 sm:bottom-auto sm:right-2 sm:top-3 sm:right-3">
-            <span className={`rounded-full font-black px-2.5 py-1 text-[9px] sm:text-[10px] shadow-lg border ${
+          <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
+            <span className={`rounded-full font-black px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] shadow-lg border ${
               property.availableSlots === 0
                 ? "bg-red-600/90 text-white border-red-400"
                 : "bg-emerald-500/90 text-white border-emerald-400"
@@ -108,7 +108,7 @@ export default function PropertyCard({
         )}
 
         {/* Property Type, Gender Policy, and Approval Status Badges */}
-        <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-wrap gap-2 items-center max-w-[85%]">
+        <div className="absolute top-3 left-2 sm:top-4 sm:left-4 flex flex-nowrap gap-1 sm:gap-2 items-center max-w-[60%] sm:max-w-[85%] overflow-hidden">
           {property.approvalStatus === "pending" && (
             <span className="rounded-full bg-amber-500 text-stone-950 font-black px-3 py-1.5 text-[9px] sm:text-[10px] shadow-lg animate-pulse border border-amber-300">
               ⏳ Pending
