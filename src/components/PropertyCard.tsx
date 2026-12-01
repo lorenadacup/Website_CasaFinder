@@ -108,35 +108,35 @@ export default function PropertyCard({
         )}
 
         {/* Property Type, Gender Policy, and Approval Status Badges */}
-        <div className="absolute top-3 left-2 sm:top-4 sm:left-4 flex flex-nowrap gap-1 sm:gap-2 items-center max-w-[60%] sm:max-w-[85%] overflow-hidden">
+        <div className="absolute top-2 left-2 sm:top-4 sm:left-4 flex flex-nowrap gap-1 sm:gap-2 items-center max-w-[55%] sm:max-w-[85%] overflow-hidden">
           {property.approvalStatus === "pending" && (
-            <span className="rounded-full bg-amber-500 text-stone-950 font-black px-3 py-1.5 text-[9px] sm:text-[10px] shadow-lg animate-pulse border border-amber-300">
+            <span className="rounded-full bg-amber-500 text-stone-950 font-black px-2 py-1 sm:px-3 sm:py-1.5 text-[9px] sm:text-[10px] shadow-lg animate-pulse border border-amber-300">
               ⏳ Pending
             </span>
           )}
           {property.approvalStatus === "rejected" && (
-            <span className="rounded-full bg-red-600/90 text-white font-bold px-3 py-1.5 text-[9px] sm:text-[10px] shadow-lg border border-red-400">
-              ❌ Rejected{property.rejectionReason ? `: ${property.rejectionReason}` : ""}
+            <span className="rounded-full bg-red-600/90 text-white font-bold px-2 py-1 sm:px-3 sm:py-1.5 text-[9px] sm:text-[10px] shadow-lg border border-red-400">
+              ❌ Rejected
             </span>
           )}
-          <span className="rounded-full bg-stone-900/90 backdrop-blur-md px-3 py-1.5 text-[9px] sm:text-[10px] font-bold text-white shadow-lg border border-white/30">
+          {/* Type badge — hidden on mobile to avoid overlap */}
+          <span className="hidden sm:inline-flex rounded-full bg-stone-900/90 backdrop-blur-md px-3 py-1.5 text-[9px] sm:text-[10px] font-bold text-white shadow-lg border border-white/30">
             {property.type}
           </span>
           {property.genderPolicy === "Girls Only" && (
-            <span className="rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold px-2.5 py-1 text-[9px] sm:text-[10px] shadow-xs">
+            <span className="rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] shadow-xs">
               👧 {language === "tagalog" ? "Pang-babe" : "Girls Only"}
             </span>
           )}
           {property.genderPolicy === "Boys Only" && (
-            <span className="rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold px-2.5 py-1 text-[9px] sm:text-[10px] shadow-xs">
+            <span className="rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] shadow-xs">
               👦 {language === "tagalog" ? "Pang-lalaki" : "Boys Only"}
             </span>
           )}
           {property.genderPolicy === "Both" && (
-            <span className="rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-600 text-white font-bold px-2.5 py-1 text-[9px] sm:text-[10px] shadow-xs">
+            <span className="rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-600 text-white font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] shadow-xs">
               🚻 Co-ed
             </span>
-          )}
         </div>
 
         {/* AI Match Score Badge */}
