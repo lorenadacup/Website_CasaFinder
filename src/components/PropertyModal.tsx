@@ -591,6 +591,7 @@ export default function PropertyModal({
           id="close-modal-btn"
           onClick={onClose}
           className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 p-1.5 sm:p-2 bg-white/90 dark:bg-stone-800/90 backdrop-blur-xs text-stone-700 dark:text-stone-200 hover:text-stone-950 dark:hover:text-white rounded-full border border-stone-200 dark:border-stone-700 shadow-md hover:scale-105 transition-all cursor-pointer"
+          style={{ top: 'max(0.625rem, env(safe-area-inset-top))' }}
         >
           <X className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
