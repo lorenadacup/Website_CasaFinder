@@ -96,7 +96,7 @@ export default function PropertyCard({
 
         {/* Availability Badge */}
         {property.availableSlots != null && (
-          <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
+          <div className="absolute bottom-2 right-2 sm:top-2 sm:bottom-auto sm:right-2 sm:top-3 sm:right-3">
             <span className={`rounded-full font-black px-2.5 py-1 text-[9px] sm:text-[10px] shadow-lg border ${
               property.availableSlots === 0
                 ? "bg-red-600/90 text-white border-red-400"
