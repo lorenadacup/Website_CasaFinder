@@ -1,0 +1,27 @@
+{
+  "name": "CasaFinder Gumaca",
+  "short_name": "CasaFinder",
+  "description": "Boarding House & Apartment Finder in Gumaca, Quezon",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/casafinder-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/casafinder-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "utilities"],
+  "lang": "en-PH",
+  "scope": "/"
+}
