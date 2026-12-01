@@ -363,7 +363,7 @@ export default function App() {
   const [adminView, setAdminView] = useState<"listings" | "accounts" | "analytics" | "activitylog">("listings");
   const [showLandlordPendingOnly, setShowLandlordPendingOnly] = useState(false);
   const [adminAccountRoleFilter, setAdminAccountRoleFilter] = useState<"all" | "student" | "landlord" | "admin">("all");
-  const [showLandlordBoard, setShowLandlordBoard] = useState(true);
+  const [showLandlordBoard, setShowLandlordBoard] = useState(typeof window !== 'undefined' ? window.innerWidth >= 640 : true);
   // Bulk selection for landlord accounts
   const [selectedLandlords, setSelectedLandlords] = useState<string[]>([]);
   // Activity log
@@ -2402,7 +2402,7 @@ export default function App() {
           <button
             type="button"
             onClick={isGuest ? () => setUserSession(null) : () => handleOpenProfileTab("profile")}
-            className="bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-stone-900 font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-1.5 rounded-lg transition-all active:scale-95 shadow-md shadow-amber-500/40 flex items-center gap-1.5 max-w-[80px] sm:max-w-none truncate"
+            className="bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-stone-900 font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-1.5 rounded-lg transition-all active:scale-95 shadow-md shadow-amber-500/40 flex items-center gap-1.5 max-w-[90px] sm:max-w-none"
           >
             {isGuest ? "Sign In" : (
               <>
