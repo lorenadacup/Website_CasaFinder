@@ -208,6 +208,13 @@ export default function App() {
   const [signupEmail, setSignupEmail] = useState("");
   const [loginError, setLoginError] = useState("");
 
+  // Signup Email Verification OTP States
+  const [signupOtpSent, setSignupOtpSent] = useState(false);
+  const [signupOtpCode, setSignupOtpCode] = useState("");
+  const [signupOtpEntered, setSignupOtpEntered] = useState("");
+  const [signupOtpSending, setSignupOtpSending] = useState(false);
+  const [signupPendingUser, setSignupPendingUser] = useState<any>(null);
+
   // Forgot Password States
   const [forgotQuery, setForgotQuery] = useState("");
   const [forgotFoundUser, setForgotFoundUser] = useState<{ name: string; username: string; role: "student" | "landlord" | "admin"; password?: string; email?: string; mobile?: string; facebook?: string; school?: string; bio?: string; address?: string; emergencyContact?: string; avatar?: string; permitNo?: string; permitFile?: string; permitStatus?: string } | null>(null);
@@ -734,7 +741,7 @@ export default function App() {
         return;
       }
 
-      // Create new user
+      // Create new user object (pending verification)
       const newUser = {
         name: displayName,
         username: usernameVal,
@@ -769,8 +776,38 @@ export default function App() {
         accountStatus: (loginRole === "landlord" ? "pending" : "approved") as "pending" | "approved" | "rejected"
       };
 
+      // If email provided — send OTP verification first
+      if (isEmail) {
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        setSignupOtpCode(otp);
+        setSignupPendingUser(newUser);
+        setSignupOtpSending(true);
+        emailjs.send(
+          import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          import.meta.env.VITE_EMAILJS_SIGNUP_TEMPLATE_ID,
+          {
+            to_email: contactVal.toLowerCase(),
+            to_name: displayName,
+            passcode: otp,
+          },
+          import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        ).then(() => {
+          setSignupOtpSent(true);
+          setSignupOtpSending(false);
+          setLoginError("");
+        }).catch(() => {
+          setSignupOtpSending(false);
+          setLoginError(
+            prefLanguage === "tagalog"
+              ? "Hindi mapadala ang verification email. Subukan ulit."
+              : "Failed to send verification email. Please try again."
+          );
+        });
+        return;
+      }
+
+      // Mobile signup — no email verification, create directly
       setRegisteredUsers(prev => [...prev, newUser]);
-      // Save new user to Supabase — upsert to avoid duplicate key errors
       upsertUser(newUser).catch((err) => {
         console.error("Failed to save user to Supabase:", err);
         showNotif({ type: "error", title: "Sync Error", message: `DB Error: ${err?.message || JSON.stringify(err)}` });
@@ -919,6 +956,40 @@ export default function App() {
       setSignupEmail("");
       setLoginError("");
     }
+  };
+
+  // Signup OTP Verification Handler
+  const handleVerifySignupOtp = () => {
+    if (!signupPendingUser) return;
+    if (signupOtpEntered.trim() !== signupOtpCode) {
+      setLoginError(
+        prefLanguage === "tagalog"
+          ? "Mali ang verification code. Subukan ulit."
+          : "Incorrect verification code. Please try again."
+      );
+      return;
+    }
+    // OTP correct — create the account
+    setRegisteredUsers(prev => [...prev, signupPendingUser]);
+    upsertUser(signupPendingUser).catch((err) => {
+      console.error("Failed to save user to Supabase:", err);
+    });
+    // Auto login
+    setUserSession({
+      role: signupPendingUser.role,
+      name: signupPendingUser.name,
+      username: signupPendingUser.username
+    });
+    // Reset all signup states
+    setSignupOtpSent(false);
+    setSignupOtpCode("");
+    setSignupOtpEntered("");
+    setSignupPendingUser(null);
+    setLoginUsername("");
+    setLoginPassword("");
+    setSignupEmail("");
+    setLoginError("");
+    setShowOnboardingModal(true);
   };
 
   // Onboarding Save Handler
@@ -2296,6 +2367,48 @@ export default function App() {
                   </div>
                 </div>
                 {loginError && <div className="p-2 bg-red-50 border border-red-200 rounded-xl text-xs text-red-600">⚠️ {loginError}</div>}
+
+                {/* Signup Email OTP Verification Step */}
+                {signupOtpSent && signupPendingUser ? (
+                  <div className="space-y-3">
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-700">
+                      ✅ {prefLanguage === "tagalog"
+                        ? `Na-send ang verification code sa ${signupPendingUser.email}. I-check ang iyong email!`
+                        : `Verification code sent to ${signupPendingUser.email}. Please check your email!`}
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
+                        {prefLanguage === "tagalog" ? "Ilagay ang Verification Code" : "Enter Verification Code"}
+                      </label>
+                      <input
+                        type="text"
+                        maxLength={6}
+                        placeholder="e.g. 123456"
+                        value={signupOtpEntered}
+                        onChange={e => { setSignupOtpEntered(e.target.value); setLoginError(""); }}
+                        className="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm font-mono tracking-widest text-center focus:ring-2 focus:ring-pink-500 outline-none"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleVerifySignupOtp}
+                      className="w-full py-3 bg-gradient-to-r from-pink-500 to-indigo-600 text-white font-bold rounded-xl text-sm shadow-md cursor-pointer"
+                    >
+                      ✅ {prefLanguage === "tagalog" ? "I-verify ang Code" : "Verify Code"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setSignupOtpSent(false); setSignupOtpCode(""); setSignupOtpEntered(""); setSignupPendingUser(null); setLoginError(""); }}
+                      className="w-full py-2 text-xs text-stone-500 hover:text-stone-700 cursor-pointer"
+                    >
+                      ← {prefLanguage === "tagalog" ? "Bumalik sa Sign Up" : "Back to Sign Up"}
+                    </button>
+                  </div>
+                ) : signupOtpSending ? (
+                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-700 text-center">
+                    ⏳ {prefLanguage === "tagalog" ? "Nagpapadala ng verification code..." : "Sending verification code..."}
+                  </div>
+                ) : (
                 <form onSubmit={handleLoginSubmit} className="space-y-2.5">
                   {authMode === "signup" && (
                     <div className="space-y-1">
@@ -2338,6 +2451,7 @@ export default function App() {
                     ) : authMode === "signup" ? (prefLanguage === "tagalog" ? "Gumawa ng Account 🚀" : "Create Account 🚀") : (prefLanguage === "tagalog" ? "Mag-log In 🚀" : "Log In 🚀")}
                   </button>
                 </form>
+                )} {/* closes signupOtpSent ternary */}
 
                 {/* Continue as Guest — right after Log In, most visible */}
                 {authMode === "login" && (
