@@ -711,6 +711,29 @@ export default function App() {
 
       const isEmail = contactVal.includes("@");
 
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // Validate PH mobile format (09XXXXXXXXX — 11 digits)
+      const mobileRegex = /^09\d{9}$/;
+
+      if (isEmail && !emailRegex.test(contactVal)) {
+        setLoginError(
+          prefLanguage === "tagalog"
+            ? "Hindi valid ang format ng Email. Halimbawa: juan@gmail.com"
+            : "Invalid email format. Example: juan@gmail.com"
+        );
+        return;
+      }
+
+      if (!isEmail && !mobileRegex.test(contactVal)) {
+        setLoginError(
+          prefLanguage === "tagalog"
+            ? "Hindi valid ang Mobile Number. Dapat 11 digits at nagsisimula sa 09. Halimbawa: 09171234567"
+            : "Invalid mobile number. Must be 11 digits starting with 09. Example: 09171234567"
+        );
+        return;
+      }
+
       // Create new user
       const newUser = {
         name: displayName,
