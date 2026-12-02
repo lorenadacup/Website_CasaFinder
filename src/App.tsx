@@ -795,12 +795,11 @@ export default function App() {
           setSignupOtpSent(true);
           setSignupOtpSending(false);
           setLoginError("");
-        }).catch(() => {
+        }).catch((err) => {
+          console.error("EmailJS signup error:", JSON.stringify(err));
           setSignupOtpSending(false);
           setLoginError(
-            prefLanguage === "tagalog"
-              ? "Hindi mapadala ang verification email. Subukan ulit."
-              : "Failed to send verification email. Please try again."
+            `Failed to send verification email: ${err?.text || err?.message || JSON.stringify(err)}`
           );
         });
         return;
