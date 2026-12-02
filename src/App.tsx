@@ -783,14 +783,14 @@ export default function App() {
         setSignupPendingUser(newUser);
         setSignupOtpSending(true);
         emailjs.send(
-          import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          import.meta.env.VITE_EMAILJS_SERVICE_ID_2 || import.meta.env.VITE_EMAILJS_SERVICE_ID,
           import.meta.env.VITE_EMAILJS_SIGNUP_TEMPLATE_ID,
           {
             to_email: contactVal.toLowerCase(),
             to_name: displayName,
             passcode: otp,
           },
-          import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+          import.meta.env.VITE_EMAILJS_PUBLIC_KEY_2 || import.meta.env.VITE_EMAILJS_PUBLIC_KEY
         ).then(() => {
           setSignupOtpSent(true);
           setSignupOtpSending(false);
