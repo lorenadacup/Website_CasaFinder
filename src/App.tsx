@@ -958,6 +958,35 @@ export default function App() {
   };
 
   // Signup OTP Verification Handler
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  const handleResendSignupOtp = () => {
+    if (!signupPendingUser || resendCooldown > 0) return;
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    setSignupOtpCode(otp);
+    setSignupOtpEntered("");
+    setLoginError("");
+    emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID_2 || import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_SIGNUP_TEMPLATE_ID,
+      {
+        to_email: signupPendingUser.email,
+        to_name: signupPendingUser.name,
+        passcode: otp,
+      },
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY_2 || import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    ).then(() => {
+      setResendCooldown(60);
+      const interval = setInterval(() => {
+        setResendCooldown(prev => {
+          if (prev <= 1) { clearInterval(interval); return 0; }
+          return prev - 1;
+        });
+      }, 1000);
+    }).catch(() => {
+      setLoginError("Failed to resend code. Please try again.");
+    });
+  };
   const handleVerifySignupOtp = () => {
     if (!signupPendingUser) return;
     if (signupOtpEntered.trim() !== signupOtpCode) {
@@ -2397,7 +2426,17 @@ export default function App() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => { setSignupOtpSent(false); setSignupOtpCode(""); setSignupOtpEntered(""); setSignupPendingUser(null); setLoginError(""); }}
+                      onClick={handleResendSignupOtp}
+                      disabled={resendCooldown > 0}
+                      className={`w-full py-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${resendCooldown > 0 ? "text-stone-400 border-stone-200 cursor-not-allowed" : "text-blue-600 border-blue-200 hover:bg-blue-50"}`}
+                    >
+                      {resendCooldown > 0
+                        ? `⏳ Resend code in ${resendCooldown}s`
+                        : `🔄 ${prefLanguage === "tagalog" ? "Magpadala ulit ng Code" : "Resend Code"}`}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setSignupOtpSent(false); setSignupOtpCode(""); setSignupOtpEntered(""); setSignupPendingUser(null); setLoginError(""); setResendCooldown(0); }}
                       className="w-full py-2 text-xs text-stone-500 hover:text-stone-700 cursor-pointer"
                     >
                       ← {prefLanguage === "tagalog" ? "Bumalik sa Sign Up" : "Back to Sign Up"}
