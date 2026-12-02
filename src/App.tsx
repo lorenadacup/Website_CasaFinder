@@ -959,6 +959,7 @@ export default function App() {
 
   // Signup OTP Verification Handler
   const [resendCooldown, setResendCooldown] = useState(0);
+  const [forgotResendCooldown, setForgotResendCooldown] = useState(0);
 
   const handleResendSignupOtp = () => {
     if (!signupPendingUser || resendCooldown > 0) return;
@@ -2320,6 +2321,33 @@ export default function App() {
                         Verify OTP ✓
                       </button>
                     </div>
+                    {forgotFoundUser.email && (
+                      <button
+                        type="button"
+                        disabled={forgotResendCooldown > 0}
+                        onClick={() => {
+                          if (forgotResendCooldown > 0) return;
+                          const otp = Math.floor(100000 + Math.random() * 900000).toString();
+                          setForgotOtpCode(otp);
+                          setForgotOtpEntered("");
+                          setLoginError("");
+                          emailjs.send(
+                            import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                            import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                            { to_email: forgotFoundUser.email, to_name: forgotFoundUser.name, passcode: otp, time: new Date(Date.now() + 10 * 60000).toLocaleTimeString() },
+                            import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+                          ).then(() => {
+                            setForgotResendCooldown(60);
+                            const interval = setInterval(() => {
+                              setForgotResendCooldown(prev => { if (prev <= 1) { clearInterval(interval); return 0; } return prev - 1; });
+                            }, 1000);
+                          }).catch(() => setLoginError("Failed to resend OTP. Please try again."));
+                        }}
+                        className={`w-full py-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${forgotResendCooldown > 0 ? "text-stone-400 border-stone-200 cursor-not-allowed" : "text-blue-600 border-blue-200 hover:bg-blue-50"}`}
+                      >
+                        {forgotResendCooldown > 0 ? `⏳ Resend OTP in ${forgotResendCooldown}s` : "🔄 Resend OTP"}
+                      </button>
+                    )}
                   </form>
                 ) : (
                   <form onSubmit={handleResetForgotPassword} className="space-y-4">
