@@ -135,8 +135,9 @@ export default function PropertyCard({
           )}
           {property.genderPolicy === "Both" && (
             <span className="rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-600 text-white font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] shadow-xs">
-              🚻 Co-ed
+              Co-ed
             </span>
+          )}
         </div>
 
         {/* AI Match Score Badge */}
