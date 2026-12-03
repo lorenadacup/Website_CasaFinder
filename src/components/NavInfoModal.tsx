@@ -33,66 +33,66 @@ const FEATURES = [
 const HOW_IT_WORKS_TENANT = [
   {
     step: "01", icon: <UserCircle className="h-6 w-6" />, color: "from-pink-500 to-rose-600",
-    title: "Gumawa ng Account",
-    desc: "Mag-sign up bilang Student/Tenant. Punan ang iyong profile sa onboarding — tatagal lang ng 2 minuto.",
+    title: { en: "Create an Account", tl: "Gumawa ng Account" },
+    desc: { en: "Sign up as a Student/Tenant. Fill in your profile during onboarding — it takes only 2 minutes.", tl: "Mag-sign up bilang Student/Tenant. Punan ang iyong profile sa onboarding — tatagal lang ng 2 minuto." },
   },
   {
     step: "02", icon: <Search className="h-6 w-6" />, color: "from-violet-500 to-indigo-600",
-    title: "Maghanap ng Boarding House",
-    desc: "I-browse ang mga listing na naka-filter sa barangay, presyo, uri, at gender policy. Gamitin ang AI Matching para makuha ang personalized na score.",
+    title: { en: "Search for Boarding Houses", tl: "Maghanap ng Boarding House" },
+    desc: { en: "Browse listings filtered by barangay, price, type, and gender policy. Use AI Matching to get a personalized score.", tl: "I-browse ang mga listing na naka-filter sa barangay, presyo, uri, at gender policy. Gamitin ang AI Matching para makuha ang personalized na score." },
   },
   {
     step: "03", icon: <MapPin className="h-6 w-6" />, color: "from-emerald-500 to-teal-600",
-    title: "Tingnan sa Mapa",
-    desc: "Buksan ang Interactive Map para makita ang eksaktong lokasyon ng property, distansya sa iyong eskwelahan, at mga landmark sa paligid.",
+    title: { en: "View on Map", tl: "Tingnan sa Mapa" },
+    desc: { en: "Open the Interactive Map to see the exact property location, distance to your school, and nearby landmarks.", tl: "Buksan ang Interactive Map para makita ang eksaktong lokasyon ng property, distansya sa iyong eskwelahan, at mga landmark sa paligid." },
   },
   {
     step: "04", icon: <ClipboardList className="h-6 w-6" />, color: "from-amber-500 to-orange-600",
-    title: "Suriin ang Detalye at Reviews",
-    desc: "Buksan ang listing para makita ang buong amenities, profile ng landlord, permit badges, reviews ng mga estudyante, at paraan ng pakikipag-ugnayan.",
+    title: { en: "Review Details and Reviews", tl: "Suriin ang Detalye at Reviews" },
+    desc: { en: "Open the listing to see full amenities, landlord profile, permit badges, student reviews, and contact options.", tl: "Buksan ang listing para makita ang buong amenities, profile ng landlord, permit badges, reviews ng mga estudyante, at paraan ng pakikipag-ugnayan." },
   },
   {
     step: "05", icon: <Laptop className="h-6 w-6" />, color: "from-sky-500 to-blue-600",
-    title: "Makipag-ugnayan sa Landlord",
-    desc: "Mag-send ng pre-made SMS o buksan ang Facebook Messenger direkta mula sa listing — walang manual na pag-type.",
+    title: { en: "Contact the Landlord", tl: "Makipag-ugnayan sa Landlord" },
+    desc: { en: "Send a pre-made SMS or open Facebook Messenger directly from the listing — no manual typing needed.", tl: "Mag-send ng pre-made SMS o buksan ang Facebook Messenger direkta mula sa listing — walang manual na pag-type." },
   },
   {
     step: "06", icon: <CheckCircle className="h-6 w-6" />, color: "from-lime-500 to-green-600",
-    title: "Lumipat at Mag-iwan ng Review",
-    desc: "Pagkatapos manirahan, i-rate ang property 1–5 stars at mag-iwan ng komento para matulungan ang mga susunod na estudyante.",
+    title: { en: "Move In and Leave a Review", tl: "Lumipat at Mag-iwan ng Review" },
+    desc: { en: "After staying, rate the property 1–5 stars and leave a comment to help future students.", tl: "Pagkatapos manirahan, i-rate ang property 1–5 stars at mag-iwan ng komento para matulungan ang mga susunod na estudyante." },
   },
 ];
 
 const HOW_IT_WORKS_LANDLORD = [
   {
     step: "01", icon: <UserCircle className="h-6 w-6" />, color: "from-blue-500 to-indigo-600",
-    title: "Mag-sign Up bilang Landlord",
-    desc: "Gumawa ng account bilang Landlord. I-fill in ang iyong business name, address, at contact info sa onboarding.",
+    title: { en: "Sign Up as Landlord", tl: "Mag-sign Up bilang Landlord" },
+    desc: { en: "Create an account as a Landlord. Fill in your business name, address, and contact info during onboarding.", tl: "Gumawa ng account bilang Landlord. I-fill in ang iyong business name, address, at contact info sa onboarding." },
   },
   {
     step: "02", icon: <Shield className="h-6 w-6" />, color: "from-amber-500 to-orange-600",
-    title: "Hintayin ang Approval ng Admin",
-    desc: "Ang iyong landlord account ay ire-review ng LGU Housing Admin. Makakatanggap ka ng notification kapag na-approve na.",
+    title: { en: "Wait for Admin Approval", tl: "Hintayin ang Approval ng Admin" },
+    desc: { en: "Your landlord account will be reviewed by the LGU Housing Admin. You'll receive a notification once approved.", tl: "Ang iyong landlord account ay ire-review ng LGU Housing Admin. Makakatanggap ka ng notification kapag na-approve na." },
   },
   {
     step: "03", icon: <Building2 className="h-6 w-6" />, color: "from-emerald-500 to-teal-600",
-    title: "Mag-post ng Listing",
-    desc: "I-click ang 'Post Housing' button. Punan ang lahat ng detalye — pangalan, presyo, amenities, litrato, at i-pin ang eksaktong lokasyon sa mapa.",
+    title: { en: "Post a Listing", tl: "Mag-post ng Listing" },
+    desc: { en: "Click the 'Post Housing' button. Fill in all details — name, price, amenities, photos, and pin the exact location on the map.", tl: "I-click ang 'Post Housing' button. Punan ang lahat ng detalye — pangalan, presyo, amenities, litrato, at i-pin ang eksaktong lokasyon sa mapa." },
   },
   {
     step: "04", icon: <ClipboardList className="h-6 w-6" />, color: "from-violet-500 to-purple-600",
-    title: "Hintayin ang Approval ng Listing",
-    desc: "Ang bawat listing ay ire-review ng admin bago ipakita sa publiko. Makakatanggap ka ng notification kapag na-approve o na-reject.",
+    title: { en: "Wait for Listing Approval", tl: "Hintayin ang Approval ng Listing" },
+    desc: { en: "Each listing is reviewed by the admin before it goes public. You'll receive a notification once approved or rejected.", tl: "Ang bawat listing ay ire-review ng admin bago ipakita sa publiko. Makakatanggap ka ng notification kapag na-approve o na-reject." },
   },
   {
     step: "05", icon: <Star className="h-6 w-6" />, color: "from-pink-500 to-rose-600",
-    title: "Pamahalaan ang iyong mga Listing",
-    desc: "Maaari mong i-edit o i-delete ang iyong mga listing anumang oras. I-update ang presyo, photos, at amenities kung kinakailangan.",
+    title: { en: "Manage Your Listings", tl: "Pamahalaan ang iyong mga Listing" },
+    desc: { en: "You can edit or delete your listings anytime. Update prices, photos, and amenities as needed.", tl: "Maaari mong i-edit o i-delete ang iyong mga listing anumang oras. I-update ang presyo, photos, at amenities kung kinakailangan." },
   },
   {
     step: "06", icon: <CheckCircle className="h-6 w-6" />, color: "from-lime-500 to-green-600",
-    title: "Makipag-ugnayan sa mga Tenant",
-    desc: "Makatatanggap ka ng mga mensahe mula sa mga interesadong tenant sa pamamagitan ng SMS o Facebook Messenger.",
+    title: { en: "Connect with Tenants", tl: "Makipag-ugnayan sa mga Tenant" },
+    desc: { en: "You'll receive messages from interested tenants via SMS or Facebook Messenger.", tl: "Makatatanggap ka ng mga mensahe mula sa mga interesadong tenant sa pamamagitan ng SMS o Facebook Messenger." },
   },
 ];
 
@@ -226,8 +226,12 @@ export default function NavInfoModal({ section, onClose, prefLanguage = "english
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-black text-stone-400 dark:text-stone-500 font-mono">STEP {step.step}</span>
                         </div>
-                        <p className="text-sm font-bold text-stone-900 dark:text-stone-100 mt-0.5">{step.title}</p>
-                        <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5 leading-relaxed">{step.desc}</p>
+                        <p className="text-sm font-bold text-stone-900 dark:text-stone-100 mt-0.5">
+                          {typeof step.title === 'object' ? (prefLanguage === 'tagalog' ? step.title.tl : step.title.en) : step.title}
+                        </p>
+                        <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5 leading-relaxed">
+                          {typeof step.desc === 'object' ? (prefLanguage === 'tagalog' ? step.desc.tl : step.desc.en) : step.desc}
+                        </p>
                       </div>
                       {i < HOW_IT_WORKS.length - 1 && (
                         <ArrowRight className="h-4 w-4 text-stone-300 dark:text-stone-600 shrink-0 mt-3" />
