@@ -2388,130 +2388,120 @@ export default function App() {
               </div>
 
             ) : (
-              <div className="space-y-2">
-                <div>
-                  <h2 className="text-xl sm:text-3xl font-extrabold text-stone-800">
-                    {authMode === "signup" ? "Create account" : "Sign in"}
-                  </h2>
-                  <p className="text-stone-500 text-xs mt-0.5">
+              <div className="space-y-3">
+                {/* Header */}
+                <div className="text-center pb-1">
+                  <div className="flex items-center justify-center gap-2 mb-1">
+                    <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-md">
+                      <span className="text-white text-sm">🏠</span>
+                    </div>
+                    <span className="font-black text-lg text-stone-900">CasaFinder</span>
+                  </div>
+                  <h2 className="text-xl font-extrabold text-stone-800">
                     {authMode === "signup"
-                      ? (prefLanguage === "tagalog" ? "Gumawa ng CasaFinder account." : "Sign up to find or list properties in Gumaca.")
-                      : (prefLanguage === "tagalog" ? "Mag-log in sa iyong account." : "Log in to your CasaFinder account.")}
+                      ? (prefLanguage === "tagalog" ? "Gumawa ng Account" : "Create your account")
+                      : (prefLanguage === "tagalog" ? "Maligayang pagbabalik! 👋" : "Welcome back! 👋")}
+                  </h2>
+                  <p className="text-stone-400 text-xs mt-0.5">
+                    {authMode === "signup"
+                      ? (prefLanguage === "tagalog" ? "Sumali sa CasaFinder Gumaca." : "Join CasaFinder Gumaca today.")
+                      : (prefLanguage === "tagalog" ? "Mag-log in sa iyong account." : "Sign in to continue.")}
                   </p>
                 </div>
-                <div className="flex bg-stone-100 border border-stone-200 rounded-xl p-1 gap-1">
-                  <button type="button" onClick={() => { setAuthMode("login"); setLoginUsername(""); setLoginPassword(""); setSignupEmail(""); setLoginError(""); }}
-                    className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${authMode === "login" ? "bg-white text-stone-900 shadow-xs border border-stone-200/50" : "text-stone-500 hover:text-stone-800 hover:bg-stone-200/50"}`}>
-                    {t("loginTab")}
+
+                {/* Role Selector */}
+                <div className="grid grid-cols-2 gap-2">
+                  <button type="button" onClick={() => { setLoginRole("student"); setLoginError(""); }}
+                    className={`py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 border-2 ${loginRole === "student" ? "bg-pink-500 border-pink-400 text-white shadow-lg shadow-pink-500/30" : "bg-white border-stone-200 text-stone-500 hover:border-pink-300 hover:text-pink-600"}`}>
+                    🎓 Tenant
                   </button>
-                  <button type="button" onClick={() => { setAuthMode("signup"); setLoginUsername(""); setLoginPassword(""); setSignupEmail(""); setLoginError(""); }}
-                    className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer ${authMode === "signup" ? "bg-white text-stone-900 shadow-xs border border-stone-200/50" : "text-stone-500 hover:text-stone-800 hover:bg-stone-200/50"}`}>
-                    {t("signupTab")}
+                  <button type="button" onClick={() => { setLoginRole("landlord"); setLoginError(""); }}
+                    className={`py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 border-2 ${loginRole === "landlord" ? "bg-blue-500 border-blue-400 text-white shadow-lg shadow-blue-500/30" : "bg-white border-stone-200 text-stone-500 hover:border-blue-300 hover:text-blue-600"}`}>
+                    🏠 Landlord
                   </button>
                 </div>
-                <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-stone-500">{t("selectRole")}</label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button type="button" onClick={() => { setLoginRole("student"); setLoginError(""); }}
-                      className={`py-2 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2 border ${loginRole === "student" ? "bg-pink-500 border-pink-400 text-white shadow-md shadow-pink-500/20" : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>
-                      <Users className="h-4 w-4" /> Tenant 🎓
-                    </button>
-                    <button type="button" onClick={() => { setLoginRole("landlord"); setLoginError(""); }}
-                      className={`py-2 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2 border ${loginRole === "landlord" ? "bg-blue-500 border-blue-400 text-white shadow-md shadow-blue-500/20" : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-stone-900"}`}>
-                      <Building className="h-4 w-4" /> Landlord 🏠
-                    </button>
+
+                {loginError && (
+                  <div className="p-2.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-600 flex items-center gap-2">
+                    <span>⚠️</span> {loginError}
                   </div>
-                </div>
-                {loginError && <div className="p-2 bg-red-50 border border-red-200 rounded-xl text-xs text-red-600">⚠️ {loginError}</div>}
+                )}
 
                 {/* Signup Email OTP Verification Step */}
                 {signupOtpSent && signupPendingUser ? (
                   <div className="space-y-3">
-                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-700">
-                      ✅ {prefLanguage === "tagalog"
-                        ? `Na-send ang verification code sa ${signupPendingUser.email}. I-check ang iyong email!`
-                        : `Verification code sent to ${signupPendingUser.email}. Please check your email!`}
+                    <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-700 text-center">
+                      📧 {prefLanguage === "tagalog"
+                        ? `Na-send ang code sa ${signupPendingUser.email}`
+                        : `Code sent to ${signupPendingUser.email}`}
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
-                        {prefLanguage === "tagalog" ? "Ilagay ang Verification Code" : "Enter Verification Code"}
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-stone-400">
+                        {prefLanguage === "tagalog" ? "Verification Code" : "Verification Code"}
                       </label>
                       <input
                         type="text"
                         maxLength={6}
-                        placeholder="e.g. 123456"
+                        placeholder="• • • • • •"
                         value={signupOtpEntered}
                         onChange={e => { setSignupOtpEntered(e.target.value); setLoginError(""); }}
-                        className="w-full px-4 py-3 rounded-xl border border-stone-200 text-sm font-mono tracking-widest text-center focus:ring-2 focus:ring-pink-500 outline-none"
+                        className="w-full px-4 py-3 rounded-2xl border-2 border-stone-200 focus:border-pink-400 text-lg font-mono tracking-[0.5em] text-center focus:outline-none transition-all bg-stone-50"
                       />
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleVerifySignupOtp}
-                      className="w-full py-3 bg-gradient-to-r from-pink-500 to-indigo-600 text-white font-bold rounded-xl text-sm shadow-md cursor-pointer"
-                    >
+                    <button type="button" onClick={handleVerifySignupOtp}
+                      className="w-full py-3 bg-gradient-to-r from-pink-500 to-indigo-600 hover:opacity-90 text-white font-bold rounded-2xl text-sm shadow-lg shadow-pink-500/25 cursor-pointer active:scale-[0.98] transition-all">
                       ✅ {prefLanguage === "tagalog" ? "I-verify ang Code" : "Verify Code"}
                     </button>
-                    <button
-                      type="button"
-                      onClick={handleResendSignupOtp}
-                      disabled={resendCooldown > 0}
-                      className={`w-full py-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${resendCooldown > 0 ? "text-stone-400 border-stone-200 cursor-not-allowed" : "text-blue-600 border-blue-200 hover:bg-blue-50"}`}
-                    >
-                      {resendCooldown > 0
-                        ? `⏳ Resend code in ${resendCooldown}s`
-                        : `🔄 ${prefLanguage === "tagalog" ? "Magpadala ulit ng Code" : "Resend Code"}`}
+                    <button type="button" onClick={handleResendSignupOtp} disabled={resendCooldown > 0}
+                      className={`w-full py-2 text-xs font-semibold rounded-2xl border-2 transition-all cursor-pointer ${resendCooldown > 0 ? "text-stone-300 border-stone-100 cursor-not-allowed" : "text-blue-500 border-blue-100 hover:bg-blue-50 hover:border-blue-300"}`}>
+                      {resendCooldown > 0 ? `⏳ Resend in ${resendCooldown}s` : `🔄 ${prefLanguage === "tagalog" ? "Magpadala ulit" : "Resend Code"}`}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => { setSignupOtpSent(false); setSignupOtpCode(""); setSignupOtpEntered(""); setSignupPendingUser(null); setLoginError(""); setResendCooldown(0); }}
-                      className="w-full py-2 text-xs text-stone-500 hover:text-stone-700 cursor-pointer"
-                    >
+                    <button type="button" onClick={() => { setSignupOtpSent(false); setSignupOtpCode(""); setSignupOtpEntered(""); setSignupPendingUser(null); setLoginError(""); setResendCooldown(0); }}
+                      className="w-full py-2 text-xs text-stone-400 hover:text-stone-600 cursor-pointer">
                       ← {prefLanguage === "tagalog" ? "Bumalik sa Sign Up" : "Back to Sign Up"}
                     </button>
                   </div>
                 ) : signupOtpSending ? (
-                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-700 text-center">
+                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-600 text-center">
                     ⏳ {prefLanguage === "tagalog" ? "Nagpapadala ng verification code..." : "Sending verification code..."}
                   </div>
                 ) : (
                 <form onSubmit={handleLoginSubmit} className="space-y-2.5">
                   {authMode === "signup" && (
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-stone-500">{prefLanguage === "tagalog" ? "Email o Mobile Number" : "Email or Mobile Number"}</label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">📧</span>
                       <input type="text" required
-                        placeholder={loginRole === "student" ? "e.g. juan@example.com or 09123456789" : "e.g. nena@example.com or 09987654321"}
+                        placeholder={loginRole === "student" ? "Email or 09XXXXXXXXX" : "Email or 09XXXXXXXXX"}
                         value={signupEmail} onChange={e => setSignupEmail(e.target.value)}
-                        className="w-full bg-stone-50 border border-stone-200 focus:border-pink-500/50 rounded-xl px-3 py-2.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none transition-all" />
+                        className="w-full bg-stone-50 border-2 border-stone-200 focus:border-pink-400 rounded-2xl pl-9 pr-3 py-2.5 text-sm text-stone-800 placeholder-stone-300 focus:outline-none transition-all" />
                     </div>
                   )}
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
-                      {authMode === "signup" ? (prefLanguage === "tagalog" ? "Gumawa ng Username" : "Create Username") : (prefLanguage === "tagalog" ? "Username, Email, o Mobile" : "Username, Email, or Mobile")}
-                    </label>
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">👤</span>
                     <input type="text" required
-                      placeholder={authMode === "signup" ? (loginRole === "student" ? "e.g. juan.student" : "e.g. nena.landlord") : "Username or email"}
+                      placeholder={authMode === "signup" ? (loginRole === "student" ? "Create username e.g. juan.student" : "Create username e.g. nena.landlord") : "Username, email, or mobile"}
                       value={loginUsername} onChange={e => setLoginUsername(e.target.value)}
-                      className="w-full bg-stone-50 border border-stone-200 focus:border-pink-500/50 rounded-xl px-3 py-2.5 text-sm text-stone-800 font-mono placeholder-stone-400 focus:outline-none transition-all" />
+                      className="w-full bg-stone-50 border-2 border-stone-200 focus:border-pink-400 rounded-2xl pl-9 pr-3 py-2.5 text-sm text-stone-800 font-mono placeholder-stone-300 focus:outline-none transition-all" />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-stone-500">Password</label>
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Password</label>
                       {authMode === "login" && (
                         <button type="button" onClick={() => { setAuthMode("forgot"); setLoginError(""); setForgotQuery(loginUsername || ""); setForgotFoundUser(null); setForgotNewPassword(""); setForgotConfirmPassword(""); setForgotSuccessMsg(""); }}
-                          className="text-xs text-pink-600 hover:text-pink-700 font-bold hover:underline cursor-pointer">{t("forgotPasswordLink")}</button>
+                          className="text-xs text-pink-500 hover:text-pink-700 font-bold hover:underline cursor-pointer">{t("forgotPasswordLink")}</button>
                       )}
                     </div>
                     <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔒</span>
                       <input type={showPassword ? "text" : "password"} required placeholder="••••••••"
                         value={loginPassword} onChange={e => setLoginPassword(e.target.value)}
-                        className="w-full bg-stone-50 border border-stone-200 focus:border-pink-500/50 rounded-xl pl-3 pr-10 py-2.5 text-sm text-stone-800 font-mono placeholder-stone-400 focus:outline-none transition-all" />
+                        className="w-full bg-stone-50 border-2 border-stone-200 focus:border-pink-400 rounded-2xl pl-9 pr-10 py-2.5 text-sm text-stone-800 font-mono placeholder-stone-300 focus:outline-none transition-all" />
                       <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 cursor-pointer">
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
                     </div>
                   </div>
-                  <button type="submit" disabled={!usersLoaded} className={`w-full bg-gradient-to-r from-blue-500 via-indigo-500 to-pink-500 hover:opacity-90 text-white font-extrabold py-2.5 rounded-xl text-sm shadow-lg shadow-pink-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] ${!usersLoaded ? "opacity-70 cursor-not-allowed" : ""}`}>
+                  <button type="submit" disabled={!usersLoaded} className={`w-full bg-gradient-to-r from-pink-500 via-indigo-500 to-blue-500 hover:opacity-90 text-white font-extrabold py-3 rounded-2xl text-sm shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] transition-all ${!usersLoaded ? "opacity-70 cursor-not-allowed" : ""}`}>
                     {!usersLoaded ? (
                       <><Loader2 className="h-4 w-4 animate-spin" /> Loading...</>
                     ) : authMode === "signup" ? (prefLanguage === "tagalog" ? "Gumawa ng Account 🚀" : "Create Account 🚀") : (prefLanguage === "tagalog" ? "Mag-log In 🚀" : "Log In 🚀")}
@@ -2519,48 +2509,67 @@ export default function App() {
                 </form>
                 )} {/* closes signupOtpSent ternary */}
 
-                {/* Continue as Guest — right after Log In, most visible */}
-                {authMode === "login" && (
-                  <>
-                    <div className="relative flex items-center gap-3">
-                      <div className="flex-1 h-px bg-slate-200" />
-                      <span className="text-[10px] text-slate-400 font-medium shrink-0">or</span>
-                      <div className="flex-1 h-px bg-slate-200" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setUserSession({ role: "guest", name: "Guest", username: "guest" })}
-                      className="w-full py-2.5 border-2 border-indigo-100 hover:border-indigo-300 bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 text-indigo-700 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2.5 active:scale-95 shadow-sm group"
-                    >
-                      <span className="text-base">👀</span>
-                      <span>Continue as Guest</span>
-                      <span className="ml-auto text-[10px] text-indigo-400 font-normal bg-indigo-100 group-hover:bg-indigo-200 px-2 py-0.5 rounded-full transition-colors">Browse only</span>
-                    </button>
-                  </>
-                )}
+                {/* or browse first / guest */}
+                <div className="relative flex items-center gap-3">
+                  <div className="flex-1 h-px bg-stone-200" />
+                  <span className="text-[10px] text-stone-400 font-medium shrink-0">
+                    {prefLanguage === "tagalog" ? "o mag-browse muna" : "or browse first"}
+                  </span>
+                  <div className="flex-1 h-px bg-stone-200" />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setUserSession({ role: "guest", name: "Guest", username: "guest" })}
+                  className="w-full py-2.5 border-2 border-stone-200 hover:border-indigo-300 bg-white hover:bg-indigo-50 text-stone-600 hover:text-indigo-700 rounded-2xl text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                >
+                  👀 {prefLanguage === "tagalog" ? "Mag-browse bilang Guest" : "Continue as Guest"}
+                  <span className="ml-auto text-[10px] text-stone-400 font-normal bg-stone-100 px-2 py-0.5 rounded-full">Browse only</span>
+                </button>
 
+                {/* Login/Signup toggle */}
+                <p className="text-center text-xs text-stone-400">
+                  {authMode === "signup" ? (
+                    <>
+                      {prefLanguage === "tagalog" ? "May account na? " : "Already have an account? "}
+                      <button type="button" onClick={() => { setAuthMode("login"); setLoginUsername(""); setLoginPassword(""); setSignupEmail(""); setLoginError(""); }}
+                        className="text-pink-600 font-bold hover:underline cursor-pointer">
+                        {prefLanguage === "tagalog" ? "Mag-Log In" : "Log In"}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      {prefLanguage === "tagalog" ? "Wala pang account? " : "New here? "}
+                      <button type="button" onClick={() => { setAuthMode("signup"); setLoginUsername(""); setLoginPassword(""); setSignupEmail(""); setLoginError(""); }}
+                        className="text-pink-600 font-bold hover:underline cursor-pointer">
+                        {prefLanguage === "tagalog" ? "Mag-Sign Up →" : "Sign Up →"}
+                      </button>
+                    </>
+                  )}
+                </p>
+
+                {/* Admin Portal & Demo Logins */}
                 {authMode === "login" && (
                   <button type="button" onClick={() => { setAuthMode("adminLogin"); setLoginRole("admin"); setLoginUsername(""); setLoginPassword(""); setLoginError(""); }}
-                    className="w-full flex items-center justify-center gap-2 py-2 bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-bold rounded-xl transition-all cursor-pointer">
+                    className="w-full flex items-center justify-center gap-2 py-2 bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-bold rounded-2xl transition-all cursor-pointer">
                     <Shield className="h-3.5 w-3.5" />
                     {prefLanguage === "tagalog" ? "Exclusive Admin Portal 🔒" : "Exclusive System Admin Portal 🔒"}
                   </button>
                 )}
-                <div className="space-y-2 pt-1 border-t border-stone-100">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-stone-400 text-center">{t("quickAccessDemo")}</p>
+                <div className="pt-1 border-t border-stone-100">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-300 text-center mb-1.5">{t("quickAccessDemo")}</p>
                   <div className="grid grid-cols-3 gap-1.5">
                     <button type="button" onClick={() => handleQuickLogin("student")}
-                      className="py-2.5 bg-pink-50 hover:bg-pink-100/80 border border-pink-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
+                      className="py-2 bg-pink-50 hover:bg-pink-100/80 border border-pink-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
                       <div className="text-xs font-bold text-pink-600">Demo Tenant</div>
                       <div className="text-[10px] text-pink-400 mt-0.5">🎓 Student</div>
                     </button>
                     <button type="button" onClick={() => handleQuickLogin("landlord")}
-                      className="py-2.5 bg-blue-50 hover:bg-blue-100/80 border border-blue-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
+                      className="py-2 bg-blue-50 hover:bg-blue-100/80 border border-blue-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
                       <div className="text-xs font-bold text-blue-600">Demo Owner</div>
                       <div className="text-[10px] text-blue-400 mt-0.5">🏠 Landlord</div>
                     </button>
                     <button type="button" onClick={() => handleQuickLogin("admin")}
-                      className="py-2.5 bg-amber-50 hover:bg-amber-100/80 border border-amber-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
+                      className="py-2 bg-amber-50 hover:bg-amber-100/80 border border-amber-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
                       <div className="text-xs font-bold text-amber-700">Demo Admin</div>
                       <div className="text-[10px] text-amber-500 mt-0.5">🛡️ System</div>
                     </button>
