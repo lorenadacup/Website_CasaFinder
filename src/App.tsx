@@ -523,6 +523,7 @@ export default function App() {
 
   // Homeowner Add Property Modal State
   const [showAddModal, setShowAddModal] = useState(false);
+  const [editingProperty, setEditingProperty] = useState<Property | null>(null);
   const [newTitle, setNewTitle] = useState("");
   const [newPrice, setNewPrice] = useState<number | "">("");
   const [newType, setNewType] = useState<"Boarding House" | "Apartment" | "Others">("Boarding House");
@@ -1574,7 +1575,7 @@ export default function App() {
     setShowAddModal(true);
   };
 
-  // Submitting a new custom landlord property listing
+  // Submitting a new or edited landlord property listing
   const handleAddPropertySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !newPrice || !newAddress.trim()) {
@@ -1628,47 +1629,104 @@ export default function App() {
     const landlordBio = currentLandlordObj?.bio || "";
     const landlordPermitNo = currentLandlordObj?.permitNo;
 
-    const newProperty: Property = {
-      id: "prop-" + Date.now(),
-      title: newTitle,
-      price: Number(newPrice),
-      type: newType,
-      beds: Number(newBeds),
-      baths: Number(newBaths),
-      sqft: Number(newSqft),
-      address: newAddress,
-      city: "Gumaca",
-      neighborhood: newNeighborhood,
-      description: newDescription || `${newType} in ${newNeighborhood} near student facilities.`,
-      image: finalImage,
-      features: newSelectedAmenities.length > 0 ? newSelectedAmenities : ["Bedspace Provided"],
-      tags: newSelectedAmenities.slice(0, 3).length > 0 ? newSelectedAmenities.slice(0, 3) : [newType, "Student-friendly"],
-      yearBuilt: new Date().getFullYear(),
-      parking: newParking,
-      heating: newCooling,
-      coordinates: {
-        x: Number(finalLat.toFixed(5)),
-        y: Number(finalLng.toFixed(5))
-      },
-      genderPolicy: newGenderPolicy,
-      landlordUsername: landlordUsername,
-      landlordName: landlordName,
-      landlordMobile: landlordMobile,
-      landlordEmail: landlordEmail,
-      landlordAvatar: currentLandlordObj?.avatar || "",
-      landlordBio: landlordBio,
-      landlordFacebook: (currentLandlordObj as any)?.facebook || "",
-      approvalStatus: userSession?.role === "admin" ? "approved" : "pending",
-      availableSlots: newBeds,
-      locationPinned,
-      landlordPermits: landlordPermitNo ? {
-        businessPermit: landlordPermitNo.startsWith("BP-") ? landlordPermitNo : `BP-GMC-${landlordPermitNo}`
-      } : undefined
-    };
+    // Check if editing existing property
+    if (editingProperty) {
+      const updatedProperty: Property = {
+        ...editingProperty,
+        title: newTitle,
+        price: Number(newPrice),
+        type: newType,
+        beds: Number(newBeds),
+        baths: Number(newBaths),
+        sqft: Number(newSqft),
+        address: newAddress,
+        neighborhood: newNeighborhood,
+        description: newDescription || `${newType} in ${newNeighborhood} near student facilities.`,
+        image: finalImage,
+        features: newSelectedAmenities.length > 0 ? newSelectedAmenities : ["Bedspace Provided"],
+        tags: newSelectedAmenities.slice(0, 3).length > 0 ? newSelectedAmenities.slice(0, 3) : [newType, "Student-friendly"],
+        parking: newParking,
+        heating: newCooling,
+        coordinates: {
+          x: Number(finalLat.toFixed(5)),
+          y: Number(finalLng.toFixed(5))
+        },
+        genderPolicy: newGenderPolicy,
+        locationPinned,
+      };
 
-    setPropertiesList(prev => [newProperty, ...prev]);
-    // Save to Supabase
-    upsertProperty(newProperty).catch(console.error);
+      setPropertiesList(prev => prev.map(p => p.id === editingProperty.id ? updatedProperty : p));
+      // Update in Supabase
+      upsertProperty(updatedProperty).catch(console.error);
+
+      showNotif({
+        type: "success",
+        title: prefLanguage === "tagalog" ? "✅ Na-update ang Listing!" : "✅ Listing Updated!",
+        message: prefLanguage === "tagalog" ? "Na-save na ang mga pagbabago." : "Your changes have been saved.",
+      });
+
+      // Reset
+      setEditingProperty(null);
+    } else {
+      // Creating new property
+      const newProperty: Property = {
+        id: "prop-" + Date.now(),
+        title: newTitle,
+        price: Number(newPrice),
+        type: newType,
+        beds: Number(newBeds),
+        baths: Number(newBaths),
+        sqft: Number(newSqft),
+        address: newAddress,
+        city: "Gumaca",
+        neighborhood: newNeighborhood,
+        description: newDescription || `${newType} in ${newNeighborhood} near student facilities.`,
+        image: finalImage,
+        features: newSelectedAmenities.length > 0 ? newSelectedAmenities : ["Bedspace Provided"],
+        tags: newSelectedAmenities.slice(0, 3).length > 0 ? newSelectedAmenities.slice(0, 3) : [newType, "Student-friendly"],
+        yearBuilt: new Date().getFullYear(),
+        parking: newParking,
+        heating: newCooling,
+        coordinates: {
+          x: Number(finalLat.toFixed(5)),
+          y: Number(finalLng.toFixed(5))
+        },
+        genderPolicy: newGenderPolicy,
+        landlordUsername: landlordUsername,
+        landlordName: landlordName,
+        landlordMobile: landlordMobile,
+        landlordEmail: landlordEmail,
+        landlordAvatar: currentLandlordObj?.avatar || "",
+        landlordBio: landlordBio,
+        landlordFacebook: (currentLandlordObj as any)?.facebook || "",
+        approvalStatus: userSession?.role === "admin" ? "approved" : "pending",
+        availableSlots: newBeds,
+        locationPinned,
+        landlordPermits: landlordPermitNo ? {
+          businessPermit: landlordPermitNo.startsWith("BP-") ? landlordPermitNo : `BP-GMC-${landlordPermitNo}`
+        } : undefined
+      };
+
+      setPropertiesList(prev => [newProperty, ...prev]);
+      // Save to Supabase
+      upsertProperty(newProperty).catch(console.error);
+
+      if (userSession?.role !== "admin") {
+        showNotif({
+          type: "info",
+          title: prefLanguage === "tagalog" ? "⏳ Naipasa na ang iyong Post!" : "⏳ Listing Submitted!",
+          message: prefLanguage === "tagalog"
+            ? "Nakatambay ito sa ADMIN APPROVAL at HINDI MUNA LALABAS SA WEBSITE hangga't hindi ito inaaprubahan ng Admin."
+            : "Your listing is pending ADMIN APPROVAL and will NOT appear on the public website until an Admin approves it.",
+        });
+      } else {
+        showNotif({
+          type: "success",
+          title: "✅ Listing Posted!",
+          message: "Your property is now live on CasaFinder Gumaca."
+        });
+      }
+    }
 
     // Reset Form Fields
     setNewTitle("");
@@ -1711,6 +1769,28 @@ export default function App() {
     if (selectedProperty?.id === id) setSelectedProperty(null);
     if (detailModalProperty?.id === id) setDetailModalProperty(null);
     if (landlordProfileProperty?.id === id) setLandlordProfileProperty(null);
+  };
+
+  const handleEditProperty = (property: Property) => {
+    setEditingProperty(property);
+    // Pre-fill form with property data
+    setNewTitle(property.title);
+    setNewPrice(property.price);
+    setNewType(property.type);
+    setNewBeds(property.beds);
+    setNewBaths(property.baths);
+    setNewSqft(property.sqft || 15);
+    setNewAddress(property.address);
+    setNewNeighborhood(property.neighborhood);
+    setNewDescription(property.description || "");
+    setNewImageUrl(property.image);
+    setNewSelectedAmenities(property.amenities || []);
+    setNewParking(property.parking || "No Parking");
+    setNewCooling(property.cooling || "Electric Fan");
+    setNewGenderPolicy(property.genderPolicy || "Both");
+    setNewCustomLat(property.customLat ?? null);
+    setNewCustomLng(property.customLng ?? null);
+    setShowAddModal(true);
   };
 
   // Update available slots for a property (landlord only)
@@ -4486,6 +4566,7 @@ export default function App() {
             property={detailModalProperty}
             onClose={() => setDetailModalProperty(null)}
             onDelete={userSession?.role === "landlord" && detailModalProperty?.landlordUsername === userSession?.username ? handleDeleteProperty : undefined}
+            onEdit={userSession?.role === "landlord" && detailModalProperty?.landlordUsername === userSession?.username ? handleEditProperty : undefined}
             onUpdateSlots={userSession?.role === "landlord" && detailModalProperty?.landlordUsername === userSession?.username ? handleUpdateSlots : undefined}
             onViewLandlordProfile={(prop) => setLandlordProfileProperty(prop)}
             onViewOnMap={(prop, schoolId) => {
@@ -4625,7 +4706,7 @@ export default function App() {
         {showAddModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 lg:p-8 bg-stone-900/60 backdrop-blur-md overflow-y-auto">
             {/* Backdrop click closer */}
-            <div className="absolute inset-0" onClick={() => setShowAddModal(false)} />
+            <div className="absolute inset-0" onClick={() => { setShowAddModal(false); setEditingProperty(null); }} />
 
             {/* Modal Body */}
             <motion.div
@@ -4637,15 +4718,23 @@ export default function App() {
               {/* Modal Header */}
               <div className="bg-indigo-600 text-white p-3.5 sm:p-5 lg:p-6 flex justify-between items-center shrink-0">
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                  <span className="text-lg sm:text-xl lg:text-2xl">🏠</span>
+                  <span className="text-lg sm:text-xl lg:text-2xl">{editingProperty ? "✏️" : "🏠"}</span>
                   <div>
-                    <h3 className="font-display font-bold text-xs sm:text-base lg:text-xl">{t("modalPostTitle")}</h3>
-                    <p className="text-[9px] sm:text-[10px] lg:text-xs text-indigo-100 font-light mt-0.5">{prefLanguage === "tagalog" ? "I-anunsyo ang iyong bakanteng silid para sa mga estudyante sa Gumaca" : "Advertise your vacant room for Gumaca students"}</p>
+                    <h3 className="font-display font-bold text-xs sm:text-base lg:text-xl">
+                      {editingProperty 
+                        ? (prefLanguage === "tagalog" ? "I-edit ang Listing" : "Edit Listing")
+                        : t("modalPostTitle")}
+                    </h3>
+                    <p className="text-[9px] sm:text-[10px] lg:text-xs text-indigo-100 font-light mt-0.5">
+                      {editingProperty
+                        ? (prefLanguage === "tagalog" ? "Baguhin ang detalye ng iyong property" : "Update your property details")
+                        : (prefLanguage === "tagalog" ? "I-anunsyo ang iyong bakanteng silid para sa mga estudyante sa Gumaca" : "Advertise your vacant room for Gumaca students")}
+                    </p>
                   </div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setShowAddModal(false)}
+                  onClick={() => { setShowAddModal(false); setEditingProperty(null); }}
                   className="p-1.5 lg:p-2 bg-indigo-700/50 hover:bg-indigo-700 hover:scale-105 rounded-full transition-all text-white cursor-pointer shrink-0"
                 >
                   <X className="h-4 w-4 lg:h-5 lg:w-5" />
