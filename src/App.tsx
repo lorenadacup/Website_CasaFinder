@@ -3148,21 +3148,21 @@ export default function App() {
             {adminView === "accounts" && (
               <div className="p-4 space-y-3">
                 {/* Account stats */}
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   {[
                     { label: "Pending Review", count: registeredUsers.filter(u => u.role === "landlord" && (u.accountStatus === "pending" || !u.accountStatus)).length, color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20" },
                     { label: "Approved", count: registeredUsers.filter(u => u.role === "landlord" && u.accountStatus === "approved").length, color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20" },
                     { label: "Rejected", count: registeredUsers.filter(u => u.role === "landlord" && u.accountStatus === "rejected").length, color: "text-red-400", bg: "bg-red-500/10 border-red-500/20" },
                   ].map(s => (
-                    <div key={s.label} className={`p-3 rounded-xl border ${s.bg}`}>
-                      <p className={`text-2xl font-black leading-none ${s.color}`}>{s.count}</p>
-                      <p className="text-[11px] text-stone-400 font-semibold mt-1">{s.label}</p>
+                    <div key={s.label} className={`p-2 sm:p-3 rounded-xl border ${s.bg} flex flex-col items-center justify-center min-h-[70px]`}>
+                      <p className={`text-xl sm:text-2xl font-black leading-none ${s.color}`}>{s.count}</p>
+                      <p className="text-[10px] sm:text-[11px] text-stone-400 font-semibold mt-1 text-center leading-tight">{s.label}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Role filter tabs */}
-                <div className="flex gap-1.5 flex-wrap">
+                <div className="flex gap-1.5 flex-wrap mt-1">
                   {([
                     { key: "all", label: `All (${registeredUsers.length})` },
                     { key: "student", label: `Students (${registeredUsers.filter(u => u.role === "student").length})` },
@@ -3171,7 +3171,7 @@ export default function App() {
                   ] as const).map(({ key, label }) => (
                     <button key={key} type="button"
                       onClick={() => setAdminAccountRoleFilter(key)}
-                      className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer border ${adminAccountRoleFilter === key ? "bg-indigo-600 text-white border-indigo-500" : "bg-white/5 text-stone-400 border-white/10 hover:bg-white/10 hover:text-white"}`}>
+                      className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer border ${adminAccountRoleFilter === key ? "bg-indigo-600 text-white border-indigo-500" : "bg-white/5 text-stone-400 border-white/10 hover:bg-white/10 hover:text-white"}`}>
                       {label}
                     </button>
                   ))}
@@ -3225,7 +3225,7 @@ export default function App() {
                           : u.role === "landlord" ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
                           : "bg-sky-500/20 text-sky-300 border-sky-500/30";
                         return (
-                          <div key={u.username} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 border transition-all ${isSelected ? "ring-2 ring-amber-500/50" : ""} ${status === "pending" && u.role === "landlord"
+                          <div key={u.username} className={`flex items-center gap-2 sm:gap-3 rounded-xl px-2 sm:px-3 py-2.5 border transition-all ${isSelected ? "ring-2 ring-amber-500/50" : ""} ${status === "pending" && u.role === "landlord"
                             ? "bg-amber-500/5 border-amber-500/20"
                             : status === "rejected"
                               ? "bg-red-500/5 border-red-500/20"
@@ -3239,8 +3239,8 @@ export default function App() {
                             )}
                             {/* Avatar + info */}
                             <button type="button" onClick={() => u.role === "landlord" ? setAdminViewLandlord(u) : null}
-                              className={`flex items-center gap-3 flex-1 min-w-0 text-left transition-opacity ${u.role === "landlord" ? "hover:opacity-80 cursor-pointer" : "cursor-default"}`}>
-                              <div className="h-10 w-10 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+                              className={`flex items-center gap-2 sm:gap-3 flex-1 min-w-0 text-left transition-opacity ${u.role === "landlord" ? "hover:opacity-80 cursor-pointer" : "cursor-default"}`}>
+                              <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs sm:text-sm">
                                 {u.avatar && (u.avatar.startsWith("data:image/") || u.avatar.startsWith("http")) ? (
                                   <img src={u.avatar} alt={u.name} className="w-full h-full object-cover" />
                                 ) : (
