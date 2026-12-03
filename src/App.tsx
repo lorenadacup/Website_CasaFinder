@@ -3225,22 +3225,15 @@ export default function App() {
                           : u.role === "landlord" ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
                           : "bg-sky-500/20 text-sky-300 border-sky-500/30";
                         return (
-                          <div key={u.username} className={`flex items-center gap-3 rounded-lg px-3 py-3 transition-all ${isSelected ? "ring-2 ring-indigo-500" : ""} ${status === "pending" && u.role === "landlord"
+                          <div key={u.username} className={`flex flex-col gap-2.5 rounded-lg px-3 py-3 transition-all ${status === "pending" && u.role === "landlord"
                             ? "bg-amber-900/20 border border-amber-700/50"
                             : status === "rejected"
                               ? "bg-red-900/20 border border-red-700/50"
                               : "bg-stone-800/50 border border-stone-700/50"
                             }`}>
-                            {/* Checkbox — landlords only */}
-                            {u.role === "landlord" && (
-                              <input type="checkbox" checked={isSelected}
-                                onChange={() => setSelectedLandlords(prev => prev.includes(u.username) ? prev.filter(x => x !== u.username) : [...prev, u.username])}
-                                className="w-5 h-5 accent-indigo-600 cursor-pointer shrink-0 rounded" />
-                            )}
-                            {/* Avatar + info */}
-                            <button type="button" onClick={() => u.role === "landlord" ? setAdminViewLandlord(u) : null}
-                              className={`flex items-center gap-3 flex-1 min-w-0 text-left transition-opacity ${u.role === "landlord" ? "hover:opacity-80 cursor-pointer" : "cursor-default"}`}>
-                              <div className="h-12 w-12 rounded-full overflow-hidden shrink-0 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+                            {/* Top row: Avatar + Name + Role */}
+                            <div className="flex items-center gap-2.5">
+                              <div className="h-11 w-11 rounded-full overflow-hidden shrink-0 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
                                 {u.avatar && (u.avatar.startsWith("data:image/") || u.avatar.startsWith("http")) ? (
                                   <img src={u.avatar} alt={u.name} className="w-full h-full object-cover" />
                                 ) : (
@@ -3248,56 +3241,73 @@ export default function App() {
                                 )}
                               </div>
                               <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-1.5 flex-wrap">
-                                  <p className="text-sm font-bold text-stone-900 dark:text-white truncate">{u.name}</p>
-                                  <span className={`text-[9px] font-bold px-2 py-0.5 rounded border ${roleBadge} capitalize`}>{u.role}</span>
+                                <div className="flex items-center gap-1.5">
+                                  <p className="text-sm font-bold text-stone-100 truncate">{u.name}</p>
+                                  <span className="text-stone-400 text-sm">•</span>
+                                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${roleBadge} capitalize`}>{u.role}</span>
                                 </div>
-                                <p className="text-xs text-stone-500 dark:text-stone-400 font-mono truncate">@{u.username}</p>
-                                {u.mobile && <p className="text-xs text-stone-400 dark:text-stone-500 truncate">{u.mobile}</p>}
+                                <p className="text-xs text-stone-400 font-mono truncate">@{u.username}</p>
                               </div>
-                            </button>
-                          <span className={`shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-lg border ${status === "approved" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
-                            : status === "rejected" ? "bg-red-500/15 text-red-400 border-red-500/30"
-                              : "bg-amber-500/15 text-amber-400 border-amber-500/30"
-                            }`}>
-                            {status === "approved" ? "✅" : status === "rejected" ? "❌" : "⏳"}
-                          </span>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            {status !== "approved" && (
-                              <button type="button" onClick={() => handleApproveLandlordAccount(u.username)}
-                                className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-lg transition-all cursor-pointer active:scale-95 shadow-sm">
-                                Approve
-                              </button>
-                            )}
-                            {status !== "rejected" && u.role === "landlord" && (
-                              <button type="button" onClick={() => {
-                                showNotif({
-                                  type: "error",
-                                  title: "Reject Account?",
-                                  message: `Account: ${u.name} (@${u.username})`,
-                                  inputLabel: "Reason for rejection",
-                                  inputPlaceholder: "e.g. Incomplete documents, invalid permits...",
-                                  inputRequired: true,
-                                  confirmLabel: "Reject",
-                                  cancelLabel: "Cancel",
-                                  onConfirm: (reason) => handleRejectLandlordAccount(u.username, reason),
-                                });
-                              }}
-                                className="px-2.5 py-1.5 bg-white/5 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-[11px] font-bold rounded-lg transition-all cursor-pointer active:scale-95">
-                                Reject
-                              </button>
-                            )}
-                            {u.role !== "admin" && u.username !== userSession?.username && (
-                              <button type="button" onClick={() => handleDeleteUser(u.username)}
-                                className="px-2.5 py-1.5 bg-white/5 hover:bg-red-700/40 text-red-400 border border-red-700/30 text-[11px] font-bold rounded-lg transition-all cursor-pointer active:scale-95"
-                                title="Delete account">
-                                🗑️
-                              </button>
+                            </div>
+
+                            {/* Bottom row: Action buttons */}
+                            {u.role === "landlord" && (
+                              <div className="flex items-center gap-2">
+                                {status === "approved" ? (
+                                  <button type="button"
+                                    onClick={() => {
+                                      showNotif({
+                                        type: "error",
+                                        title: "Reject Account?",
+                                        message: `Account: ${u.name} (@${u.username})`,
+                                        inputLabel: "Reason for rejection",
+                                        inputPlaceholder: "e.g. Incomplete documents, invalid permits...",
+                                        inputRequired: true,
+                                        confirmLabel: "Reject",
+                                        cancelLabel: "Cancel",
+                                        onConfirm: (reason) => handleRejectLandlordAccount(u.username, reason),
+                                      });
+                                    }}
+                                    className="flex-1 py-2 bg-red-600/20 hover:bg-red-600 border border-red-600/50 text-red-200 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer active:scale-95">
+                                    Reject
+                                  </button>
+                                ) : status === "rejected" ? (
+                                  <button type="button"
+                                    onClick={() => handleApproveLandlordAccount(u.username)}
+                                    className="flex-1 py-2 bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-600/50 text-emerald-200 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer active:scale-95">
+                                    Approve
+                                  </button>
+                                ) : (
+                                  <>
+                                    <button type="button"
+                                      onClick={() => handleApproveLandlordAccount(u.username)}
+                                      className="flex-1 py-2 bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-600/50 text-emerald-200 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer active:scale-95">
+                                      Approve
+                                    </button>
+                                    <button type="button"
+                                      onClick={() => {
+                                        showNotif({
+                                          type: "error",
+                                          title: "Reject Account?",
+                                          message: `Account: ${u.name} (@${u.username})`,
+                                          inputLabel: "Reason for rejection",
+                                          inputPlaceholder: "e.g. Incomplete documents, invalid permits...",
+                                          inputRequired: true,
+                                          confirmLabel: "Reject",
+                                          cancelLabel: "Cancel",
+                                          onConfirm: (reason) => handleRejectLandlordAccount(u.username, reason),
+                                        });
+                                      }}
+                                      className="flex-1 py-2 bg-red-600/20 hover:bg-red-600 border border-red-600/50 text-red-200 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer active:scale-95">
+                                      Reject
+                                    </button>
+                                  </>
+                                )}
+                              </div>
                             )}
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
                     </div>
                   );
                 })()}
