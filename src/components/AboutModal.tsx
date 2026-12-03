@@ -245,9 +245,9 @@ export default function AboutModal({
               <div className="space-y-4 pt-1 border-t border-white/10">
                 <div className="flex flex-wrap gap-x-5 gap-y-2 pt-4">
                   {[
-                    { icon: <Mail className="h-3.5 w-3.5" />,  label: "support@casafinder.com"     },
-                    { icon: <Phone className="h-3.5 w-3.5" />, label: "042-311-0000"               },
-                    { icon: <MapPin className="h-3.5 w-3.5" />,label: "Gumaca, Quezon, Philippines"},
+                    { icon: <Mail className="h-3.5 w-3.5" />,  label: ""     },
+                    { icon: <Phone className="h-3.5 w-3.5" />, label: ""               },
+                    { icon: <MapPin className="h-3.5 w-3.5" />,label: ""},
                   ].map((c, i) => (
                     <div key={i} className="flex items-center gap-1.5 text-[11px] text-stone-400">
                       <span className="text-stone-500">{c.icon}</span>

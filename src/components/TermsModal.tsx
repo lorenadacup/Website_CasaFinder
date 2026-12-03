@@ -66,7 +66,7 @@ export default function TermsModal({ isOpen, onAccept, onDecline }: TermsModalPr
     },
     {
       num: "12", title: "Impormasyon sa Pakikipag-ugnayan",
-      content: "Para sa mga katanungan o alalahanin, maaaring makipag-ugnayan sa amin:\n\n📧 Email: admin.housing@gumaca.gov.ph\n📱 Telepono: (042) 311-9999\n📍 Address: Municipal Hall, Brgy. San Diego, Gumaca, Quezon",
+      content: "Para sa mga katanungan o alalahanin, maaaring makipag-ugnayan sa amin:\n\n📧 Email: \n📱 Telepono: \n📍 Address: ",
     },
   ];
 
