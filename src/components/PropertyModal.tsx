@@ -915,14 +915,29 @@ export default function PropertyModal({
                           </div>
                         </div>
                       ) : (
-                        <button
-                          type="button"
-                          onClick={() => setShowConfirmDelete(true)}
-                          className="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-xl py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                          <span>{isTagalog ? "Burahin ang Listing 🗑️" : "Delete Listing 🗑️"}</span>
-                        </button>
+                        <div className="space-y-2">
+                          {onEdit && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onEdit(property);
+                                onClose();
+                              }}
+                              className="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200 rounded-xl py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5"
+                            >
+                              <span>✏️</span>
+                              <span>{isTagalog ? "I-edit ang Listing" : "Edit Listing"}</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setShowConfirmDelete(true)}
+                            className="w-full bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-xl py-2 px-3 text-xs font-semibold flex items-center justify-center gap-1.5"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            <span>{isTagalog ? "Burahin ang Listing 🗑️" : "Delete Listing 🗑️"}</span>
+                          </button>
+                        </div>
                       )
                     )}
                   </div>
