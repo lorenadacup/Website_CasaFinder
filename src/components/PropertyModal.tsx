@@ -599,7 +599,7 @@ export default function PropertyModal({
         {/* =========================================================================
             MOBILE VIEW (Screens < md) - Clean Segmented Navigation Tabs
            ========================================================================= */}
-        <div className="flex md:hidden flex-col w-full max-h-[60vh] bg-white dark:bg-stone-900 overflow-hidden">
+        <div className="flex md:hidden flex-col w-full max-h-[75vh] bg-white dark:bg-stone-900 overflow-hidden">
           {/* Mobile Header Banner */}
           <div className="p-3.5 pt-safe border-b border-stone-200 dark:border-stone-800 bg-stone-50/90 dark:bg-stone-850/90 pr-10" style={{ paddingTop: 'max(0.875rem, env(safe-area-inset-top))' }}>
             <div className="flex items-center gap-1.5 mb-1">
