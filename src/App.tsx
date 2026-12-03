@@ -2557,34 +2557,6 @@ export default function App() {
                   )}
                 </p>
 
-                {/* Admin Portal & Demo Logins */}
-                {authMode === "login" && (
-                  <button type="button" onClick={() => { setAuthMode("adminLogin"); setLoginRole("admin"); setLoginUsername(""); setLoginPassword(""); setLoginError(""); }}
-                    className="w-full flex items-center justify-center gap-2 py-2 bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-bold rounded-2xl transition-all cursor-pointer">
-                    <Shield className="h-3.5 w-3.5" />
-                    {prefLanguage === "tagalog" ? "Exclusive Admin Portal 🔒" : "Exclusive System Admin Portal 🔒"}
-                  </button>
-                )}
-                <div className="pt-1 border-t border-stone-100">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-300 text-center mb-1.5">{t("quickAccessDemo")}</p>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    <button type="button" onClick={() => handleQuickLogin("student")}
-                      className="py-2 bg-pink-50 hover:bg-pink-100/80 border border-pink-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
-                      <div className="text-xs font-bold text-pink-600">Demo Tenant</div>
-                      <div className="text-[10px] text-pink-400 mt-0.5">🎓 Student</div>
-                    </button>
-                    <button type="button" onClick={() => handleQuickLogin("landlord")}
-                      className="py-2 bg-blue-50 hover:bg-blue-100/80 border border-blue-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
-                      <div className="text-xs font-bold text-blue-600">Demo Owner</div>
-                      <div className="text-[10px] text-blue-400 mt-0.5">🏠 Landlord</div>
-                    </button>
-                    <button type="button" onClick={() => handleQuickLogin("admin")}
-                      className="py-2 bg-amber-50 hover:bg-amber-100/80 border border-amber-100 rounded-xl text-center transition-all cursor-pointer active:scale-95">
-                      <div className="text-xs font-bold text-amber-700">Demo Admin</div>
-                      <div className="text-[10px] text-amber-500 mt-0.5">🛡️ System</div>
-                    </button>
-                  </div>
-                </div>
               </div>
             )}
           </motion.div>
