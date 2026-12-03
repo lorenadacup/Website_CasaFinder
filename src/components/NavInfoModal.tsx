@@ -175,7 +175,7 @@ export default function NavInfoModal({ section, onClose, prefLanguage = "english
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", damping: 22, stiffness: 280 }}
-            className="relative z-10 w-full max-w-2xl bg-white dark:bg-stone-900 rounded-3xl shadow-2xl overflow-hidden border border-stone-200 dark:border-stone-800 max-h-[90vh] flex flex-col"
+            className="relative z-10 w-full max-w-2xl bg-white dark:bg-stone-900 rounded-3xl shadow-2xl overflow-hidden border border-stone-200 dark:border-stone-800 max-h-[75vh] md:max-h-[90vh] flex flex-col"
           >
             {/* Header */}
             <div className={`bg-gradient-to-r ${headerGradient} p-6 text-white relative overflow-hidden shrink-0`}>
