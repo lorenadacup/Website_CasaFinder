@@ -2625,6 +2625,11 @@ export default function App() {
                         className="text-pink-600 font-bold hover:underline cursor-pointer">
                         {prefLanguage === "tagalog" ? "Mag-Log In" : "Log In"}
                       </button>
+                      <br />
+                      <button type="button" onClick={() => { setAuthMode("adminLogin"); setLoginUsername(""); setLoginPassword(""); setSignupEmail(""); setLoginError(""); }}
+                        className="text-indigo-600 font-bold hover:underline cursor-pointer text-[11px] mt-1 inline-block">
+                        🔐 {prefLanguage === "tagalog" ? "Admin Login" : "Log In for Admin"}
+                      </button>
                     </>
                   ) : (
                     <>
