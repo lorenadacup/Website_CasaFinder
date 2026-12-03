@@ -1578,6 +1578,23 @@ export default function App() {
   // Submitting a new or edited landlord property listing
   const handleAddPropertySubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // SECURITY: Check if landlord account is approved
+    if (userSession?.role === "landlord") {
+      const currentUser = registeredUsers.find(u => u.username === userSession.username);
+      if (currentUser?.accountStatus !== "approved") {
+        showNotif({ 
+          type: "error", 
+          title: prefLanguage === "tagalog" ? "❌ Hindi Ka Pa Naaprubahan" : "❌ Account Not Approved", 
+          message: prefLanguage === "tagalog" 
+            ? "Ang iyong landlord account ay kailangang aprubahan muna ng Admin bago ka makapag-post ng listing." 
+            : "Your landlord account must be approved by an Admin before you can post listings." 
+        });
+        setShowAddModal(false);
+        return;
+      }
+    }
+
     if (!newTitle.trim() || !newPrice || !newAddress.trim()) {
       showNotif({ type: "warning", title: "Incomplete Details", message: "Please fill in the Title, Price, and Address for your Boarding House or Apartment!" });
       return;
