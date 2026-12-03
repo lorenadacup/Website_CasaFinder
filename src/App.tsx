@@ -3947,8 +3947,8 @@ export default function App() {
                         <p className="text-xs text-stone-700 dark:text-stone-300 leading-relaxed font-normal">
                           {userSession.role === "student"
                             ? (prefLanguage === "tagalog"
-                              ? "Subaybayan at maghanap ng pinakabagong boarding house, apartment, at dorm sa bayan ng Gumaca. May kasama itong live interactive barangay map, tricycle fare calculator, at roommate budget splitter."
-                              : "Discover and connect with verified boarding houses, apartments, and dormitories in Gumaca, Quezon. Built-in with an interactive map, tricycle fare calculator, and roommate split tool.")
+                              ? "Subaybayan at maghanap ng pinakabagong boarding house, apartment, at dorm sa bayan ng Gumaca. May kasama itong live interactive barangay map, school distance finder, at roommate budget splitter."
+                              : "Discover and connect with verified boarding houses, apartments, and dormitories in Gumaca, Quezon. Built-in with an interactive map, school distance finder, and roommate split tool.")
                             : (prefLanguage === "tagalog"
                               ? "I-post at pamahalaan ang inyong mga papaupahang silid para sa mga estudyante ng SLSU Gumaca, EQC, at mga manggagawa sa bayan. Libreng mag-upload ng mga larawan at permits."
                               : "List and manage your rental spaces for SLSU students, workers, and local tenants in Gumaca. Easily upload photos, terms, and Mayor's Permit verification.")
@@ -3961,7 +3961,7 @@ export default function App() {
                         {[
                           { icon: "🏢", title: prefLanguage === "tagalog" ? "100% Rehistrado" : "Verified Listings", desc: prefLanguage === "tagalog" ? "Lahat ng uri ng tuluyan sa bayan" : "Comprehensive housing catalogue" },
                           { icon: "🗺️", title: prefLanguage === "tagalog" ? "Barangay Map" : "Interactive Map", desc: prefLanguage === "tagalog" ? "Plotted sa Tabing Dagat & Mabini" : "Pinpoint locations near campuses" },
-                          { icon: "🚕", title: prefLanguage === "tagalog" ? "Fare & Splitter" : "Fare & Utilities", desc: prefLanguage === "tagalog" ? "Kalkulado ang pamasahe sa trike" : "Local tricycle fare calculator" },
+                          { icon: "🎓", title: prefLanguage === "tagalog" ? "Distansya sa Paaralan" : "School Distance", desc: prefLanguage === "tagalog" ? "Distansya sa SLSU, EQC, at iba pa" : "Distance to SLSU, EQC & more" },
                         ].map((item, i) => (
                           <motion.div
                             key={item.title}
@@ -4025,11 +4025,11 @@ export default function App() {
 
                             <div className="p-2 sm:p-3.5 bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700/80 rounded-xl sm:rounded-2xl space-y-1 shadow-2xs hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
                               <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs sm:text-sm">
-                                🚕
+                                🎓
                               </div>
-                              <h5 className="font-bold text-stone-900 dark:text-stone-100 text-[10px] sm:text-xs leading-tight">{prefLanguage === "tagalog" ? "Trike Fare Calc" : "Tricycle Fare Calc"}</h5>
+                              <h5 className="font-bold text-stone-900 dark:text-stone-100 text-[10px] sm:text-xs leading-tight">{prefLanguage === "tagalog" ? "Distansya sa Paaralan" : "School Distance"}</h5>
                               <p className="text-[9px] sm:text-[11px] text-stone-500 dark:text-stone-400 leading-tight font-light">
-                                {prefLanguage === "tagalog" ? "Pamasahe papuntang SLSU." : "Trike fare to campus."}
+                                {prefLanguage === "tagalog" ? "Layuan sa SLSU, EQC, at iba pa." : "Distance to SLSU, EQC & more."}
                               </p>
                             </div>
 
