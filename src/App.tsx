@@ -1579,20 +1579,30 @@ export default function App() {
   const handleAddPropertySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // SECURITY: Check if landlord account is approved
-    if (userSession?.role === "landlord") {
-      const currentUser = registeredUsers.find(u => u.username === userSession.username);
-      if (currentUser?.accountStatus !== "approved") {
-        showNotif({ 
-          type: "error", 
-          title: prefLanguage === "tagalog" ? "❌ Hindi Ka Pa Naaprubahan" : "❌ Account Not Approved", 
-          message: prefLanguage === "tagalog" 
-            ? "Ang iyong landlord account ay kailangang aprubahan muna ng Admin bago ka makapag-post ng listing." 
-            : "Your landlord account must be approved by an Admin before you can post listings." 
-        });
-        setShowAddModal(false);
-        return;
-      }
+    // SECURITY: Only approved landlords can post
+    if (userSession?.role !== "landlord") {
+      showNotif({ 
+        type: "error", 
+        title: prefLanguage === "tagalog" ? "❌ Access Denied" : "❌ Access Denied", 
+        message: prefLanguage === "tagalog" 
+          ? "Landlord accounts lang ang pwedeng mag-post ng listings." 
+            : "Only landlord accounts can post listings." 
+      });
+      setShowAddModal(false);
+      return;
+    }
+
+    const currentUser = registeredUsers.find(u => u.username === userSession.username);
+    if (currentUser?.accountStatus !== "approved") {
+      showNotif({ 
+        type: "error", 
+        title: prefLanguage === "tagalog" ? "❌ Hindi Ka Pa Naaprubahan" : "❌ Account Not Approved", 
+        message: prefLanguage === "tagalog" 
+          ? "Ang iyong landlord account ay kailangang aprubahan muna ng Admin bago ka makapag-post ng listing." 
+          : "Your landlord account must be approved by an Admin before you can post listings." 
+      });
+      setShowAddModal(false);
+      return;
     }
 
     if (!newTitle.trim() || !newPrice || !newAddress.trim()) {
