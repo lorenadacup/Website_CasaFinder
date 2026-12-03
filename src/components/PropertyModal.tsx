@@ -708,7 +708,7 @@ export default function PropertyModal({
                   </div>
                 )}
 
-                <div className="relative rounded-2xl overflow-hidden aspect-video bg-stone-100 dark:bg-stone-800 border border-stone-100 dark:border-stone-800">
+                <div className="relative rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-100 dark:border-stone-800" style={{height: '140px'}}>
                   <img
                     src={property.image}
                     alt={property.title}
@@ -728,46 +728,46 @@ export default function PropertyModal({
                   />
                 </div>
 
-                {/* Price, Beds, Baths, Available Slots — Mobile */}
-                <div className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-700 p-3.5 space-y-3 shadow-sm">
-                  {/* Monthly Rent */}
-                  <div>
-                    <p className="text-[9px] uppercase font-bold tracking-widest text-stone-400 dark:text-stone-500 mb-0.5">Monthly Rent</p>
-                    <p className="text-2xl font-black text-stone-900 dark:text-stone-100">
-                      ₱{property.price.toLocaleString()}
-                      <span className="text-xs font-normal text-stone-400 ml-1">/ month</span>
-                    </p>
-                  </div>
-                  {/* Beds & Baths */}
-                  <div className="flex gap-3">
-                    <div className="flex-1 bg-stone-50 dark:bg-stone-800 rounded-xl p-2.5 text-center border border-stone-100 dark:border-stone-700">
-                      <p className="text-lg font-black text-stone-900 dark:text-stone-100">{property.beds}</p>
-                      <p className="text-[9px] uppercase font-bold text-stone-400 dark:text-stone-500">Beds</p>
+                {/* Price, Beds, Baths, Available Slots — Mobile (compact) */}
+                <div className="bg-white dark:bg-stone-900 rounded-xl border border-stone-200 dark:border-stone-700 p-2.5 shadow-sm">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    {/* Monthly Rent */}
+                    <div>
+                      <p className="text-[8px] uppercase font-bold tracking-widest text-stone-400 dark:text-stone-500">Monthly Rent</p>
+                      <p className="text-lg font-black text-stone-900 dark:text-stone-100">
+                        ₱{property.price.toLocaleString()}
+                        <span className="text-[10px] font-normal text-stone-400 ml-1">/ mo</span>
+                      </p>
                     </div>
-                    <div className="flex-1 bg-stone-50 dark:bg-stone-800 rounded-xl p-2.5 text-center border border-stone-100 dark:border-stone-700">
-                      <p className="text-lg font-black text-stone-900 dark:text-stone-100">{property.baths}</p>
-                      <p className="text-[9px] uppercase font-bold text-stone-400 dark:text-stone-500">Baths</p>
+                    {/* Beds & Baths inline */}
+                    <div className="flex gap-2">
+                      <div className="bg-stone-50 dark:bg-stone-800 rounded-lg px-2.5 py-1.5 text-center border border-stone-100 dark:border-stone-700">
+                        <p className="text-sm font-black text-stone-900 dark:text-stone-100">{property.beds}</p>
+                        <p className="text-[8px] uppercase font-bold text-stone-400">Beds</p>
+                      </div>
+                      <div className="bg-stone-50 dark:bg-stone-800 rounded-lg px-2.5 py-1.5 text-center border border-stone-100 dark:border-stone-700">
+                        <p className="text-sm font-black text-stone-900 dark:text-stone-100">{property.baths}</p>
+                        <p className="text-[8px] uppercase font-bold text-stone-400">Baths</p>
+                      </div>
                     </div>
                   </div>
                   {/* Available Slots */}
                   {property.availableSlots != null && (
-                    <div className={`rounded-xl p-3 border ${property.availableSlots === 0 ? "bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800" : "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800"}`}>
-                      <p className="text-[9px] uppercase font-bold tracking-widest text-stone-400 dark:text-stone-500 mb-1">Available Slots</p>
-                      <div className="flex items-center justify-between">
-                        <p className={`text-lg font-black ${property.availableSlots === 0 ? "text-red-600 dark:text-red-400" : "text-emerald-600 dark:text-emerald-400"}`}>
-                          {property.availableSlots === 0 ? "Full" : `${property.availableSlots} Available`}
-                        </p>
-                        {onUpdateSlots && (
-                          <div className="flex items-center gap-2">
-                            <button type="button" onClick={() => onUpdateSlots(property.id, Math.max(0, (property.availableSlots ?? 0) - 1))}
-                              className="w-7 h-7 rounded-full border border-stone-300 dark:border-stone-600 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 cursor-pointer text-sm font-bold">−</button>
-                            <span className="text-sm font-black text-stone-800 dark:text-stone-100 w-5 text-center">{property.availableSlots}</span>
-                            <button type="button" onClick={() => onUpdateSlots(property.id, (property.availableSlots ?? 0) + 1)}
-                              className="w-7 h-7 rounded-full border border-stone-300 dark:border-stone-600 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-700 cursor-pointer text-sm font-bold">+</button>
-                          </div>
-                        )}
-                      </div>
+                    <div className={`rounded-lg px-2.5 py-1.5 border flex items-center justify-between ${property.availableSlots === 0 ? "bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800" : "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800"}`}>
+                      <p className={`text-sm font-black ${property.availableSlots === 0 ? "text-red-600 dark:text-red-400" : "text-emerald-600 dark:text-emerald-400"}`}>
+                        {property.availableSlots === 0 ? "Full" : `${property.availableSlots} Available`}
+                      </p>
+                      {onUpdateSlots && (
+                        <div className="flex items-center gap-1.5">
+                          <button type="button" onClick={() => onUpdateSlots(property.id, Math.max(0, (property.availableSlots ?? 0) - 1))}
+                            className="w-6 h-6 rounded-full border border-stone-300 dark:border-stone-600 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:bg-stone-100 cursor-pointer text-sm font-bold">−</button>
+                          <span className="text-xs font-black text-stone-800 dark:text-stone-100 w-4 text-center">{property.availableSlots}</span>
+                          <button type="button" onClick={() => onUpdateSlots(property.id, (property.availableSlots ?? 0) + 1)}
+                            className="w-6 h-6 rounded-full border border-stone-300 dark:border-stone-600 flex items-center justify-center text-stone-600 dark:text-stone-300 hover:bg-stone-100 cursor-pointer text-sm font-bold">+</button>
+                        </div>
+                      )}
                     </div>
+
                   )}
                 </div>
 
