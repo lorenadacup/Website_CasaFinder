@@ -1799,6 +1799,28 @@ export default function App() {
   };
 
   const handleEditProperty = (property: Property) => {
+    // SECURITY: Only approved landlords can edit
+    if (userSession?.role !== "landlord") {
+      showNotif({ 
+        type: "error", 
+        title: "❌ Access Denied", 
+        message: "Only landlord accounts can edit listings." 
+      });
+      return;
+    }
+
+    const currentUser = registeredUsers.find(u => u.username === userSession.username);
+    if (currentUser?.accountStatus !== "approved") {
+      showNotif({ 
+        type: "error", 
+        title: prefLanguage === "tagalog" ? "❌ Hindi Ka Pa Naaprubahan" : "❌ Account Not Approved", 
+        message: prefLanguage === "tagalog" 
+          ? "Kailangan mong maging approved landlord para mag-edit ng listings." 
+          : "You must be an approved landlord to edit listings." 
+      });
+      return;
+    }
+
     setEditingProperty(property);
     // Pre-fill form with property data
     setNewTitle(property.title);
