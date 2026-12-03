@@ -919,6 +919,16 @@ export default function App() {
         return;
       }
 
+      // Role mismatch check — only for student/landlord (not admin)
+      if (authMode !== "adminLogin" && loginRole !== "admin" && user.role !== loginRole) {
+        setLoginError(
+          prefLanguage === "tagalog"
+            ? `Ang account na ito ay nakarehistro bilang ${user.role === "student" ? "Tenant 🎓" : "Landlord 🏠"}. Paki-piliin ang tamang account type.`
+            : `This account is registered as a ${user.role === "student" ? "Tenant 🎓" : "Landlord 🏠"}. Please select the correct account type.`
+        );
+        return;
+      }
+
       // Successful login
       const session = {
         role: user.role,
