@@ -1203,16 +1203,6 @@ export default function PropertyModal({
               {/* Landlord Action Buttons */}
               {userSession?.role === "landlord" && (
                 <div className="space-y-2 mt-4">
-                  {onEdit && (
-                    <button
-                      type="button"
-                      onClick={() => onEdit(property)}
-                      className="w-full bg-amber-500 hover:bg-amber-600 text-white rounded-xl py-2 px-3 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-                    >
-                      <span>{isTagalog ? "I-edit ang Listing na Ito ✏️" : "Edit This Listing ✏️"}</span>
-                    </button>
-                  )}
-
                   {onDelete && (
                     showConfirmDelete ? (
                       <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200/90 dark:border-red-900/60 rounded-xl space-y-2.5 animate-fadeIn">
