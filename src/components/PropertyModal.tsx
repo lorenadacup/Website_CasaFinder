@@ -223,16 +223,34 @@ export default function PropertyModal({
           ))}
         </div>
 
-        {/* Message textarea */}
-        <textarea
-          rows={3}
-          value={contactMessage}
-          onChange={(e) => setContactMessage(e.target.value)}
-          className="w-full bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 rounded-xl p-3 text-xs text-stone-800 dark:text-stone-100 leading-relaxed resize-none focus:outline-none transition-colors"
-        />
+        {/* Message textarea with inline copy button */}
+        <div className="relative">
+          <textarea
+            rows={3}
+            value={contactMessage}
+            onChange={(e) => setContactMessage(e.target.value)}
+            className="w-full bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 rounded-xl p-3 pr-10 text-xs text-stone-800 dark:text-stone-100 leading-relaxed resize-none focus:outline-none transition-colors"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard.writeText(contactMessage);
+              setCopiedMessage(true);
+              setTimeout(() => setCopiedMessage(false), 2500);
+            }}
+            className="absolute top-2 right-2 p-1.5 rounded-lg hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors cursor-pointer"
+            title={isTagalog ? "Kopyahin ang mensahe" : "Copy message"}
+          >
+            {copiedMessage ? (
+              <Check className="h-4 w-4 text-emerald-600" />
+            ) : (
+              <Copy className="h-4 w-4 text-stone-400 hover:text-stone-600 dark:hover:text-stone-300" />
+            )}
+          </button>
+        </div>
 
-        {/* Action buttons — 2x2 grid */}
-        <div className="grid grid-cols-2 gap-2">
+        {/* Action buttons — 1x3 grid */}
+        <div className="grid grid-cols-3 gap-2">
           <a
             href={`sms:${property.landlordMobile || ""}?body=${encodeURIComponent(contactMessage)}`}
             className="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl py-2.5 text-xs font-bold transition-all shadow-sm cursor-pointer"
@@ -274,22 +292,6 @@ export default function PropertyModal({
             <Phone className="h-3.5 w-3.5 text-amber-400" />
             {isTagalog ? "Tawag 📞" : "Call 📞"}
           </a>
-
-          <button
-            type="button"
-            onClick={() => {
-              navigator.clipboard.writeText(contactMessage);
-              setCopiedMessage(true);
-              setTimeout(() => setCopiedMessage(false), 2500);
-            }}
-            className="flex items-center justify-center gap-1.5 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 active:scale-95 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 rounded-xl py-2.5 text-xs font-bold transition-all cursor-pointer"
-          >
-            {copiedMessage ? (
-              <><Check className="h-3.5 w-3.5 text-emerald-600" /><span className="text-emerald-700 dark:text-emerald-400">{isTagalog ? "Nakopya! ✓" : "Copied! ✓"}</span></>
-            ) : (
-              <><Copy className="h-3.5 w-3.5" />{isTagalog ? "Kopyahin 📋" : "Copy 📋"}</>
-            )}
-          </button>
         </div>
       </div>
     </div>
