@@ -3146,7 +3146,7 @@ export default function App() {
             )}
 
             {adminView === "accounts" && (
-              <div className="p-4 space-y-3">
+              <div className="p-3 sm:p-4 space-y-3">
                 {/* Account stats */}
                 <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   {[
@@ -3217,7 +3217,7 @@ export default function App() {
                     </div>
                   );
                   return (
-                    <div className="space-y-2 max-h-72 overflow-y-auto pr-0.5">
+                    <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
                       {filtered.map(u => {
                         const status = u.accountStatus || "pending";
                         const isSelected = selectedLandlords.includes(u.username);
@@ -3225,11 +3225,11 @@ export default function App() {
                           : u.role === "landlord" ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
                           : "bg-sky-500/20 text-sky-300 border-sky-500/30";
                         return (
-                          <div key={u.username} className={`flex items-center gap-2 sm:gap-3 rounded-lg px-3 py-3 border transition-all bg-white dark:bg-stone-800 ${isSelected ? "ring-2 ring-indigo-500" : ""} ${status === "pending" && u.role === "landlord"
-                            ? "border-amber-300 dark:border-amber-700"
+                          <div key={u.username} className={`flex items-center gap-3 rounded-lg px-3 py-3 transition-all ${isSelected ? "ring-2 ring-indigo-500" : ""} ${status === "pending" && u.role === "landlord"
+                            ? "bg-amber-900/20 border border-amber-700/50"
                             : status === "rejected"
-                              ? "border-red-300 dark:border-red-700"
-                              : "border-stone-200 dark:border-stone-700"
+                              ? "bg-red-900/20 border border-red-700/50"
+                              : "bg-stone-800/50 border border-stone-700/50"
                             }`}>
                             {/* Checkbox — landlords only */}
                             {u.role === "landlord" && (
