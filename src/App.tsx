@@ -3225,22 +3225,22 @@ export default function App() {
                           : u.role === "landlord" ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
                           : "bg-sky-500/20 text-sky-300 border-sky-500/30";
                         return (
-                          <div key={u.username} className={`flex items-center gap-2 sm:gap-3 rounded-xl px-2 sm:px-3 py-2.5 border transition-all ${isSelected ? "ring-2 ring-amber-500/50" : ""} ${status === "pending" && u.role === "landlord"
-                            ? "bg-amber-500/5 border-amber-500/20"
+                          <div key={u.username} className={`flex items-center gap-2 sm:gap-3 rounded-lg px-3 py-3 border transition-all bg-white dark:bg-stone-800 ${isSelected ? "ring-2 ring-indigo-500" : ""} ${status === "pending" && u.role === "landlord"
+                            ? "border-amber-300 dark:border-amber-700"
                             : status === "rejected"
-                              ? "bg-red-500/5 border-red-500/20"
-                              : "bg-white/5 border-white/10"
+                              ? "border-red-300 dark:border-red-700"
+                              : "border-stone-200 dark:border-stone-700"
                             }`}>
                             {/* Checkbox — landlords only */}
                             {u.role === "landlord" && (
                               <input type="checkbox" checked={isSelected}
                                 onChange={() => setSelectedLandlords(prev => prev.includes(u.username) ? prev.filter(x => x !== u.username) : [...prev, u.username])}
-                                className="w-4 h-4 accent-amber-500 cursor-pointer shrink-0" />
+                                className="w-5 h-5 accent-indigo-600 cursor-pointer shrink-0 rounded" />
                             )}
                             {/* Avatar + info */}
                             <button type="button" onClick={() => u.role === "landlord" ? setAdminViewLandlord(u) : null}
-                              className={`flex items-center gap-2 sm:gap-3 flex-1 min-w-0 text-left transition-opacity ${u.role === "landlord" ? "hover:opacity-80 cursor-pointer" : "cursor-default"}`}>
-                              <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs sm:text-sm">
+                              className={`flex items-center gap-3 flex-1 min-w-0 text-left transition-opacity ${u.role === "landlord" ? "hover:opacity-80 cursor-pointer" : "cursor-default"}`}>
+                              <div className="h-12 w-12 rounded-full overflow-hidden shrink-0 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
                                 {u.avatar && (u.avatar.startsWith("data:image/") || u.avatar.startsWith("http")) ? (
                                   <img src={u.avatar} alt={u.name} className="w-full h-full object-cover" />
                                 ) : (
@@ -3249,11 +3249,11 @@ export default function App() {
                               </div>
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <p className="text-xs font-bold text-white truncate">{u.name}</p>
-                                  <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${roleBadge} capitalize`}>{u.role}</span>
+                                  <p className="text-sm font-bold text-stone-900 dark:text-white truncate">{u.name}</p>
+                                  <span className={`text-[9px] font-bold px-2 py-0.5 rounded border ${roleBadge} capitalize`}>{u.role}</span>
                                 </div>
-                                <p className="text-[10px] text-stone-400 font-mono truncate">@{u.username}{u.email ? ` · ${u.email}` : ""}</p>
-                                {u.mobile && <p className="text-[10px] text-stone-500 truncate">{u.mobile}</p>}
+                                <p className="text-xs text-stone-500 dark:text-stone-400 font-mono truncate">@{u.username}</p>
+                                {u.mobile && <p className="text-xs text-stone-400 dark:text-stone-500 truncate">{u.mobile}</p>}
                               </div>
                             </button>
                           <span className={`shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-lg border ${status === "approved" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
