@@ -116,7 +116,7 @@ export default function DevelopersModal({ isOpen, onClose }: DevelopersModalProp
             </div>
 
             <div className="pt-2 border-t border-stone-200 dark:border-stone-700 text-[10px] text-stone-400 text-center">
-              © 2025 CasaFinder · Gumaca, Quezon, Philippines
+              © 2026 CasaFinder · Gumaca, Quezon, Philippines
             </div>
           </div>
 

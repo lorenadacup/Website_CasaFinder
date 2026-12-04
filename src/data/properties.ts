@@ -101,8 +101,8 @@ export const properties: Property[] = [
     landlordPermits: {
       businessPermit: "BP-GMC-2026-0881",
       barangayClearance: "BC-PIP-2026-0442",
-      fireSafetyCert: "FSC-GMC-2025-1190",
-      sanitaryPermit: "SP-TND-2025-0671",
+      fireSafetyCert: "FSC-GMC-2026-1190",
+      sanitaryPermit: "SP-TND-2026-0671",
     },
     approvalStatus: "approved" as const,
     reviews: [
@@ -112,7 +112,7 @@ export const properties: Property[] = [
         studentUsername: "maria.s",
         rating: 5,
         comment: "Great location — I walk to campus in 7 minutes! The aircon units are powerful and the security guard is very friendly. Highly recommended for SLSU students.",
-        date: "2025-03-15",
+        date: "2026-03-15",
       },
       {
         id: "rev-slsu-elite-2",
@@ -120,7 +120,7 @@ export const properties: Property[] = [
         studentUsername: "juan.student",
         rating: 4,
         comment: "Clean rooms and fast Wi-Fi. Only downside is the shared bathroom could use a bit more privacy, but overall a solid choice near campus.",
-        date: "2025-02-08",
+        date: "2026-02-08",
       },
     ],
   },
@@ -164,7 +164,7 @@ export const properties: Property[] = [
     landlordPermits: {
       businessPermit: "BP-GMC-2026-0881",
       barangayClearance: "BC-TND-2026-0331",
-      fireSafetyCert: "FSC-GMC-2025-1190",
+      fireSafetyCert: "FSC-GMC-2026-1190",
     },
     approvalStatus: "approved" as const,
     reviews: [
@@ -174,7 +174,7 @@ export const properties: Property[] = [
         studentUsername: "elena.r",
         rating: 5,
         comment: "The sky lounge is amazing for group study sessions! The location is perfect — close to the market and tricycle terminal. The kitchen is fully equipped so we can cook our own meals.",
-        date: "2025-04-02",
+        date: "2026-04-02",
         replies: [
           {
             id: "reply-dagat-1",
@@ -182,7 +182,7 @@ export const properties: Property[] = [
             authorUsername: "nena.landlord",
             authorRole: "landlord",
             comment: "Thank you po, Elena! We're glad you're enjoying the coliving space. The sky lounge is our favorite spot too for sunset views. ☺",
-            date: "2025-04-03",
+            date: "2026-04-03",
           },
         ],
       },
@@ -192,7 +192,7 @@ export const properties: Property[] = [
         studentUsername: "pedro.c",
         rating: 4,
                 comment: "Nice place overall but the internet can be slow during peak hours. The building security is top-notch though and the location is unbeatable.",
-        date: "2025-01-20",
+        date: "2026-01-20",
       },
     ],
   },
@@ -248,7 +248,7 @@ export const properties: Property[] = [
         studentUsername: "sofia.r",
         rating: 4,
         comment: "Perfect for students on a budget! It's literally behind the campus gate so I save a lot on transportation. The shared kitchen is clean and the study area is well-lit.",
-        date: "2025-03-10",
+        date: "2026-03-10",
       },
       {
         id: "rev-villa-2",
@@ -256,7 +256,7 @@ export const properties: Property[] = [
         studentUsername: "andre.b",
         rating: 3,
         comment: "Good value for money but the shared bathroom gets crowded during morning rush hours. The aircon works great though and the location is unbeatable.",
-        date: "2025-02-18",
+        date: "2026-02-18",
       },
         ],
   },
@@ -314,7 +314,7 @@ export const properties: Property[] = [
         studentUsername: "luna.c",
         rating: 5,
         comment: "I love the eco-friendly vibe here! The solar panels mean no power interruptions and the balcony garden is such a nice touch. The location near GNHS is also very convenient.",
-        date: "2025-04-10",
+        date: "2026-04-10",
       },
     ],
   },

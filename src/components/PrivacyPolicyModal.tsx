@@ -153,7 +153,7 @@ The date of the last update is shown at the top of this document.`
 
           {/* Content */}
           <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3.5 text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
-            <p className="text-[10px] text-stone-400 italic">Last updated: April 2025</p>
+            <p className="text-[10px] text-stone-400 italic">Last updated: April 2026</p>
             <p className="text-[11px] text-stone-600 dark:text-stone-400 leading-relaxed">
               CasaFinder is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights as a user of the platform.
             </p>
@@ -173,7 +173,7 @@ The date of the last update is shown at the top of this document.`
             ))}
 
             <div className="pt-2 border-t border-stone-200 dark:border-stone-700 text-[10px] text-stone-400 text-center">
-              © 2025 CasaFinder · Gumaca, Quezon, Philippines
+              © 2026 CasaFinder · Gumaca, Quezon, Philippines
             </div>
           </div>
 
