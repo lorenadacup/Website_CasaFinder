@@ -6,6 +6,8 @@ import PropertyCard from "./components/PropertyCard";
 import PropertySkeleton from "./components/PropertySkeleton";
 import TermsModal from "./components/TermsModal";
 import PrivacyPolicyModal from "./components/PrivacyPolicyModal";
+import AboutLoginModal from "./components/AboutLoginModal";
+import DevelopersModal from "./components/DevelopersModal";
 import PropertyModal from "./components/PropertyModal";
 import TenantProfileModal from "./components/TenantProfileModal";
 import LandlordAdminProfileModal from "./components/LandlordAdminProfileModal";
@@ -157,6 +159,8 @@ export default function App() {
   // Terms & Conditions — now just a viewable modal, no forced acceptance
   const [showTerms, setShowTerms] = useState(false);
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
+  const [showAboutLoginModal, setShowAboutLoginModal] = useState(false);
+  const [showDevelopersModal, setShowDevelopersModal] = useState(false);
 
   // Loading and Authentication States
   const [isLoading, setIsLoading] = useState(true);
@@ -2385,7 +2389,9 @@ export default function App() {
                   <span className="text-stone-300">·</span>
                   <button type="button" onClick={() => setShowPrivacyPolicy(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
                   <span className="text-stone-300">·</span>
-                  <button type="button" onClick={() => setShowAboutModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
+                  <button type="button" onClick={() => setShowAboutLoginModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
+                  <span className="text-stone-300">·</span>
+                  <button type="button" onClick={() => setShowDevelopersModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Developers</button>
                 </p>
               </div>
             ) : authMode === "forgot" ? (
@@ -2697,7 +2703,9 @@ export default function App() {
                   <span className="text-stone-300">·</span>
                   <button type="button" onClick={() => setShowPrivacyPolicy(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
                   <span className="text-stone-300">·</span>
-                  <button type="button" onClick={() => setShowAboutModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
+                  <button type="button" onClick={() => setShowAboutLoginModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
+                  <span className="text-stone-300">·</span>
+                  <button type="button" onClick={() => setShowDevelopersModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Developers</button>
                 </p>
 
               </div>
@@ -2721,6 +2729,14 @@ export default function App() {
         onClose={() => setShowAboutModal(false)}
         prefLanguage={prefLanguage}
         userRole="guest"
+      />}
+      {showAboutLoginModal && <AboutLoginModal
+        isOpen={showAboutLoginModal}
+        onClose={() => setShowAboutLoginModal(false)}
+      />}
+      {showDevelopersModal && <DevelopersModal
+        isOpen={showDevelopersModal}
+        onClose={() => setShowDevelopersModal(false)}
       />}
       </>
     );
@@ -3796,6 +3812,11 @@ export default function App() {
       <PrivacyPolicyModal
         isOpen={showPrivacyPolicy}
         onClose={() => setShowPrivacyPolicy(false)}
+      />
+
+      <DevelopersModal
+        isOpen={showDevelopersModal}
+        onClose={() => setShowDevelopersModal(false)}
       />
 
       {/* Welcome / Onboarding Setup Multi-Slide Modal after Login or Signup */}
