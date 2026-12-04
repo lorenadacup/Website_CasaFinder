@@ -2376,6 +2376,15 @@ export default function App() {
                   className="flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-700 transition-colors cursor-pointer mx-auto">
                   <ArrowLeft className="h-3.5 w-3.5" /> Back to public login
                 </button>
+
+                {/* Bottom links - Admin Login */}
+                <p className="text-center text-[11px] text-stone-400 pt-1 flex items-center justify-center gap-2 flex-wrap">
+                  <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Terms and Conditions</button>
+                  <span className="text-stone-300">·</span>
+                  <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
+                  <span className="text-stone-300">·</span>
+                  <button type="button" onClick={() => setShowAboutModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
+                </p>
               </div>
             ) : authMode === "forgot" ? (
               <div className="space-y-5">
@@ -2681,13 +2690,21 @@ export default function App() {
                 </p>
 
                 {/* Terms and Conditions link */}
-                <p className="text-center text-[11px] text-stone-400 pb-1 flex items-center justify-center gap-2">
+                <p className="text-center text-[11px] text-stone-400 pb-1 flex items-center justify-center gap-2 flex-wrap">
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
                     className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
                   >
                     Terms and Conditions
+                  </button>
+                  <span className="text-stone-300">·</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowTerms(true)}
+                    className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
+                  >
+                    Privacy Policy
                   </button>
                   <span className="text-stone-300">·</span>
                   <button
