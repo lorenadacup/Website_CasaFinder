@@ -5,6 +5,7 @@ import { studentDemoProperties } from "./data/studentDemos";
 import PropertyCard from "./components/PropertyCard";
 import PropertySkeleton from "./components/PropertySkeleton";
 import TermsModal from "./components/TermsModal";
+import PrivacyPolicyModal from "./components/PrivacyPolicyModal";
 import PropertyModal from "./components/PropertyModal";
 import TenantProfileModal from "./components/TenantProfileModal";
 import LandlordAdminProfileModal from "./components/LandlordAdminProfileModal";
@@ -155,6 +156,7 @@ export default function App() {
 
   // Terms & Conditions — now just a viewable modal, no forced acceptance
   const [showTerms, setShowTerms] = useState(false);
+  const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
 
   // Loading and Authentication States
   const [isLoading, setIsLoading] = useState(true);
@@ -2381,7 +2383,7 @@ export default function App() {
                 <p className="text-center text-[11px] text-stone-400 pt-1 flex items-center justify-center gap-2 flex-wrap">
                   <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Terms and Conditions</button>
                   <span className="text-stone-300">·</span>
-                  <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
+                  <button type="button" onClick={() => setShowPrivacyPolicy(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
                   <span className="text-stone-300">·</span>
                   <button type="button" onClick={() => setShowAboutModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
                 </p>
@@ -2693,7 +2695,7 @@ export default function App() {
                 <p className="text-center text-[11px] text-stone-400 flex items-center justify-center gap-2 flex-wrap pt-1 pb-1">
                   <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Terms and Conditions</button>
                   <span className="text-stone-300">·</span>
-                  <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
+                  <button type="button" onClick={() => setShowPrivacyPolicy(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
                   <span className="text-stone-300">·</span>
                   <button type="button" onClick={() => setShowAboutModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
                 </p>
@@ -2709,6 +2711,10 @@ export default function App() {
         isOpen={showTerms}
         onAccept={() => setShowTerms(false)}
         onDecline={() => setShowTerms(false)}
+      />}
+      {showPrivacyPolicy && <PrivacyPolicyModal
+        isOpen={showPrivacyPolicy}
+        onClose={() => setShowPrivacyPolicy(false)}
       />}
       {showAboutModal && <AboutModal
         isOpen={showAboutModal}
@@ -3785,6 +3791,11 @@ export default function App() {
         onClose={() => setShowAboutModal(false)}
         prefLanguage={prefLanguage}
         userRole={userSession?.role as any}
+      />
+
+      <PrivacyPolicyModal
+        isOpen={showPrivacyPolicy}
+        onClose={() => setShowPrivacyPolicy(false)}
       />
 
       {/* Welcome / Onboarding Setup Multi-Slide Modal after Login or Signup */}
