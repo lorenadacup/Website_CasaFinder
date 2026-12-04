@@ -364,6 +364,7 @@ export default function App() {
   const [adminView, setAdminView] = useState<"listings" | "accounts" | "analytics" | "activitylog">("listings");
   const [showLandlordPendingOnly, setShowLandlordPendingOnly] = useState(false);
   const [adminAccountRoleFilter, setAdminAccountRoleFilter] = useState<"all" | "student" | "landlord" | "admin">("all");
+  const [adminAccountStatusFilter, setAdminAccountStatusFilter] = useState<"all" | "pending" | "approved" | "rejected">("all");
   const [showLandlordBoard, setShowLandlordBoard] = useState(typeof window !== 'undefined' ? window.innerWidth >= 640 : true);
   // Bulk selection for landlord accounts
   const [selectedLandlords, setSelectedLandlords] = useState<string[]>([]);
@@ -3242,14 +3243,24 @@ export default function App() {
                 {/* Account stats */}
                 <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   {[
-                    { label: "Pending Review", count: registeredUsers.filter(u => u.role === "landlord" && (u.accountStatus === "pending" || !u.accountStatus)).length, color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20" },
-                    { label: "Approved", count: registeredUsers.filter(u => u.role === "landlord" && u.accountStatus === "approved").length, color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20" },
-                    { label: "Rejected", count: registeredUsers.filter(u => u.role === "landlord" && u.accountStatus === "rejected").length, color: "text-red-400", bg: "bg-red-500/10 border-red-500/20" },
+                    { label: "Pending Review", count: registeredUsers.filter(u => u.role === "landlord" && (u.accountStatus === "pending" || !u.accountStatus)).length, color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20", hoverBg: "hover:bg-amber-500/20", status: "pending" as const },
+                    { label: "Approved", count: registeredUsers.filter(u => u.role === "landlord" && u.accountStatus === "approved").length, color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20", hoverBg: "hover:bg-emerald-500/20", status: "approved" as const },
+                    { label: "Rejected", count: registeredUsers.filter(u => u.role === "landlord" && u.accountStatus === "rejected").length, color: "text-red-400", bg: "bg-red-500/10 border-red-500/20", hoverBg: "hover:bg-red-500/20", status: "rejected" as const },
                   ].map(s => (
-                    <div key={s.label} className={`p-2 sm:p-3 rounded-xl border ${s.bg} flex flex-col items-center justify-center min-h-[70px]`}>
+                    <button
+                      key={s.label}
+                      type="button"
+                      onClick={() => {
+                        // Switch to landlord filter and set status filter
+                        setAdminAccountRoleFilter("landlord");
+                        setAdminAccountStatusFilter(adminAccountStatusFilter === s.status ? "all" : s.status);
+                      }}
+                      className={`p-2 sm:p-3 rounded-xl border ${s.bg} ${s.hoverBg} flex flex-col items-center justify-center min-h-[70px] transition-all cursor-pointer active:scale-95 ${adminAccountStatusFilter === s.status ? 'ring-2 ring-offset-2 ring-offset-stone-950 ring-white/30' : ''}`}
+                      title={`Click to filter ${s.label.toLowerCase()} landlords`}
+                    >
                       <p className={`text-xl sm:text-2xl font-black leading-none ${s.color}`}>{s.count}</p>
                       <p className="text-[10px] sm:text-[11px] text-stone-400 font-semibold mt-1 text-center leading-tight">{s.label}</p>
-                    </div>
+                    </button>
                   ))}
                 </div>
 
@@ -3262,11 +3273,26 @@ export default function App() {
                     { key: "admin", label: `Admins (${registeredUsers.filter(u => u.role === "admin").length})` },
                   ] as const).map(({ key, label }) => (
                     <button key={key} type="button"
-                      onClick={() => setAdminAccountRoleFilter(key)}
+                      onClick={() => {
+                        setAdminAccountRoleFilter(key);
+                        // Reset status filter when changing role
+                        if (key !== "landlord") setAdminAccountStatusFilter("all");
+                      }}
                       className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer border ${adminAccountRoleFilter === key ? "bg-indigo-600 text-white border-indigo-500" : "bg-white/5 text-stone-400 border-white/10 hover:bg-white/10 hover:text-white"}`}>
                       {label}
                     </button>
                   ))}
+                  {adminAccountStatusFilter !== "all" && (
+                    <button
+                      type="button"
+                      onClick={() => setAdminAccountStatusFilter("all")}
+                      className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer border bg-white/5 text-amber-400 border-amber-500/30 hover:bg-amber-500/20 flex items-center gap-1"
+                      title="Clear status filter"
+                    >
+                      <span>Filtering: {adminAccountStatusFilter}</span>
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
                 </div>
 
                 {/* Bulk actions bar — landlords only */}
@@ -3300,9 +3326,19 @@ export default function App() {
 
                 {/* Users list */}
                 {(() => {
-                  const filtered = registeredUsers.filter(u =>
+                  let filtered = registeredUsers.filter(u =>
                     adminAccountRoleFilter === "all" ? true : u.role === adminAccountRoleFilter
                   );
+                  
+                  // Apply status filter for landlords
+                  if (adminAccountStatusFilter !== "all") {
+                    filtered = filtered.filter(u => {
+                      if (u.role !== "landlord") return true; // Don't filter non-landlords
+                      const status = u.accountStatus || "pending";
+                      return status === adminAccountStatusFilter;
+                    });
+                  }
+                  
                   if (filtered.length === 0) return (
                     <div className="py-8 text-center">
                       <p className="text-stone-500 text-xs italic">No users found.</p>
