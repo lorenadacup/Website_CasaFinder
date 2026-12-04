@@ -6529,7 +6529,7 @@ export default function App() {
                     <button
                       type="submit"
                       disabled={isSavingProfile}
-                      className={`px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-blue-600 hover:from-pink-600 hover:to-blue-700 text-white text-xs font-bold shadow-md shadow-pink-500/20 transition-all flex items-center gap-1.5 ${isSavingProfile ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer active:scale-95'}`}
+                      className={`px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-blue-600 hover:from-pink-600 hover:to-blue-700 text-white text-xs font-bold shadow-lg shadow-pink-500/30 transition-all flex items-center gap-1.5 ${isSavingProfile ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer active:scale-95 animate-pulse'}`}
                     >
                       {isSavingProfile ? (
                         <>
@@ -6541,8 +6541,8 @@ export default function App() {
                           <Save className="h-4 w-4" />
                           <span>
                             {profileTab === "settings"
-                              ? (prefLanguage === "tagalog" ? "I-save ang Security at Password" : "Save Security & Password")
-                              : (prefLanguage === "tagalog" ? "I-save ang Profile" : "Save Profile")}
+                              ? (prefLanguage === "tagalog" ? "💾 I-save ang Security" : "💾 Save Security & Password")
+                              : (prefLanguage === "tagalog" ? "💾 I-SAVE ANG PROFILE" : "💾 SAVE PROFILE")}
                           </span>
                         </>
                       )}
