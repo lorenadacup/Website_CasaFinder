@@ -2646,6 +2646,15 @@ export default function App() {
                 </form>
                 )} {/* closes signupOtpSent ternary */}
 
+                {/* Terms · Privacy Policy · About — always visible */}
+                <p className="text-center text-[11px] text-stone-400 flex items-center justify-center gap-2 flex-wrap pt-1 pb-1">
+                  <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Terms and Conditions</button>
+                  <span className="text-stone-300">·</span>
+                  <button type="button" onClick={() => setShowTerms(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">Privacy Policy</button>
+                  <span className="text-stone-300">·</span>
+                  <button type="button" onClick={() => setShowAboutModal(true)} className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors">About CasaFinder</button>
+                </p>
+
                 {/* or browse first / guest */}
                 <div className="relative flex items-center gap-3">
                   <div className="flex-1 h-px bg-stone-200" />
@@ -2687,33 +2696,6 @@ export default function App() {
                       </button>
                     </>
                   )}
-                </p>
-
-                {/* Terms and Conditions link */}
-                <p className="text-center text-[11px] text-stone-400 pb-1 flex items-center justify-center gap-2 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => setShowTerms(true)}
-                    className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
-                  >
-                    Terms and Conditions
-                  </button>
-                  <span className="text-stone-300">·</span>
-                  <button
-                    type="button"
-                    onClick={() => setShowTerms(true)}
-                    className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
-                  >
-                    Privacy Policy
-                  </button>
-                  <span className="text-stone-300">·</span>
-                  <button
-                    type="button"
-                    onClick={() => setShowAboutModal(true)}
-                    className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
-                  >
-                    About CasaFinder
-                  </button>
                 </p>
 
               </div>
