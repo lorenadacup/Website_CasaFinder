@@ -153,20 +153,8 @@ export default function App() {
 
   const [navInfoSection, setNavInfoSection] = useState<NavInfoSection>(null);
 
-  // Terms & Conditions — show once, remember acceptance in localStorage
-  const [showTerms, setShowTerms] = useState(() => {
-    return localStorage.getItem("casafinder_terms_accepted") !== "true";
-  });
-
-  const handleAcceptTerms = () => {
-    localStorage.setItem("casafinder_terms_accepted", "true");
-    setShowTerms(false);
-  };
-
-  const handleDeclineTerms = () => {
-    // Keep showing terms — user cannot proceed without accepting
-    setShowTerms(true);
-  };
+  // Terms & Conditions — now just a viewable modal, no forced acceptance
+  const [showTerms, setShowTerms] = useState(false);
 
   // Loading and Authentication States
   const [isLoading, setIsLoading] = useState(true);
@@ -2261,8 +2249,8 @@ export default function App() {
     return (
       <TermsModal
         isOpen={true}
-        onAccept={handleAcceptTerms}
-        onDecline={handleDeclineTerms}
+        onAccept={() => setShowTerms(false)}
+        onDecline={() => setShowTerms(false)}
       />
     );
   }
@@ -2689,6 +2677,17 @@ export default function App() {
                       </button>
                     </>
                   )}
+                </p>
+
+                {/* Terms and Conditions link */}
+                <p className="text-center text-[11px] text-stone-400 pb-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowTerms(true)}
+                    className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
+                  >
+                    Terms and Conditions
+                  </button>
                 </p>
 
               </div>

@@ -91,12 +91,7 @@ export default function TermsModal({ isOpen, onAccept, onDecline }: TermsModalPr
             </div>
           </div>
 
-          {/* Scroll hint */}
-          {!scrolledToBottom && (
-            <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-[10px] text-amber-700 font-medium flex items-center gap-1.5 shrink-0">
-              <span>📜</span> Basahin ang lahat bago mag-accept — i-scroll pababa.
-            </div>
-          )}
+
 
           {/* Content */}
           <div
@@ -126,29 +121,13 @@ export default function TermsModal({ isOpen, onAccept, onDecline }: TermsModalPr
 
           {/* Footer */}
           <div className="px-4 py-3 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/50 shrink-0 rounded-b-2xl space-y-2">
-            {!scrolledToBottom && (
-              <p className="text-[10px] text-stone-400 text-center">I-scroll pababa para ma-enable ang Accept button.</p>
-            )}
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={onDecline}
-                className="flex-1 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 text-xs font-bold hover:bg-stone-100 dark:hover:bg-stone-800 transition-all cursor-pointer active:scale-95"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
               >
-                Hindi Sumasang-ayon
-              </button>
-              <button
-                type="button"
-                onClick={onAccept}
-                disabled={!scrolledToBottom}
-                className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
-                  scrolledToBottom
-                    ? "bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md cursor-pointer active:scale-95"
-                    : "bg-stone-200 dark:bg-stone-700 text-stone-400 cursor-not-allowed"
-                }`}
-              >
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Sumasang-ayon ako
+                Close
               </button>
             </div>
           </div>
