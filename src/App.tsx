@@ -2257,6 +2257,7 @@ export default function App() {
 
   if (!userSession) {
     return (
+      <>
       <div className="w-full min-h-screen bg-slate-50 text-slate-800 font-sans flex antialiased lg:h-screen lg:overflow-hidden">
 
         {/* LEFT HERO PANEL — desktop only */}
@@ -2680,13 +2681,21 @@ export default function App() {
                 </p>
 
                 {/* Terms and Conditions link */}
-                <p className="text-center text-[11px] text-stone-400 pb-1">
+                <p className="text-center text-[11px] text-stone-400 pb-1 flex items-center justify-center gap-2">
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
                     className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
                   >
                     Terms and Conditions
+                  </button>
+                  <span className="text-stone-300">·</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowAboutModal(true)}
+                    className="text-blue-500 hover:text-blue-700 hover:underline cursor-pointer transition-colors"
+                  >
+                    About CasaFinder
                   </button>
                 </p>
 
@@ -2695,6 +2704,20 @@ export default function App() {
           </motion.div>
         </div>
       </div>
+
+      {/* Modals available on login screen */}
+      {showTerms && <TermsModal
+        isOpen={showTerms}
+        onAccept={() => setShowTerms(false)}
+        onDecline={() => setShowTerms(false)}
+      />}
+      {showAboutModal && <AboutModal
+        isOpen={showAboutModal}
+        onClose={() => setShowAboutModal(false)}
+        prefLanguage={prefLanguage}
+        userRole="guest"
+      />}
+      </>
     );
   }
 
