@@ -37,7 +37,8 @@ export interface Property {
   city: string;
   neighborhood: string; // Barangay
   description: string;
-  image: string;
+  image: string; // Main/primary image (for backward compatibility)
+  images?: string[]; // Optional: Multiple property images (1 or more)
   features: string[];
   tags: string[];
   yearBuilt: number;

@@ -529,6 +529,7 @@ export default function App() {
   const [newNeighborhood, setNewNeighborhood] = useState("Barangay Tabing Dagat");
   const [newDescription, setNewDescription] = useState("");
   const [newImageUrl, setNewImageUrl] = useState("");
+  const [newImageUrls, setNewImageUrls] = useState<string[]>([]); // Multiple images support
   const [uploadedFileName, setUploadedFileName] = useState("");
   const [isCustomUpload, setIsCustomUpload] = useState(false);
   const [newSelectedAmenities, setNewSelectedAmenities] = useState<string[]>([]);
@@ -1605,12 +1606,13 @@ export default function App() {
       return;
     }
 
-    if (!newImageUrl) {
-      showNotif({ type: "warning", title: "Photo Required 📸", message: "Please add a photo of your property before posting!\n\nA photo helps attract more student tenants." });
+    if (!newImageUrls || newImageUrls.length === 0) {
+      showNotif({ type: "warning", title: "Photo Required 📸", message: "Please add at least one photo of your property before posting!\n\nPhotos help attract more student tenants." });
       return;
     }
 
-    const finalImage = newImageUrl;
+    const finalImages = newImageUrls; // Array of images
+    const finalImage = newImageUrls[0]; // Main image (first one)
 
     // Parse coordinates if landlord selected pin or used GPS on Map
     let finalLat = 13.9232;
@@ -1664,7 +1666,8 @@ export default function App() {
         address: newAddress,
         neighborhood: newNeighborhood,
         description: newDescription || `${newType} in ${newNeighborhood} near student facilities.`,
-        image: finalImage,
+        image: finalImage, // Main image (first)
+        images: finalImages, // All images array
         features: newSelectedAmenities.length > 0 ? newSelectedAmenities : ["Bedspace Provided"],
         tags: newSelectedAmenities.slice(0, 3).length > 0 ? newSelectedAmenities.slice(0, 3) : [newType, "Student-friendly"],
         parking: newParking,
@@ -1703,7 +1706,8 @@ export default function App() {
         city: "Gumaca",
         neighborhood: newNeighborhood,
         description: newDescription || `${newType} in ${newNeighborhood} near student facilities.`,
-        image: finalImage,
+        image: finalImage, // Main image (first)
+        images: finalImages, // All images array
         features: newSelectedAmenities.length > 0 ? newSelectedAmenities : ["Bedspace Provided"],
         tags: newSelectedAmenities.slice(0, 3).length > 0 ? newSelectedAmenities.slice(0, 3) : [newType, "Student-friendly"],
         yearBuilt: new Date().getFullYear(),
@@ -1761,6 +1765,7 @@ export default function App() {
     setNewNeighborhood("Barangay Tabing Dagat");
     setNewDescription("");
     setNewImageUrl("");
+    setNewImageUrls([]); // Clear images array
     setUploadedFileName("");
     setIsCustomUpload(false);
     setNewSelectedAmenities([]);
@@ -1828,6 +1833,7 @@ export default function App() {
     setNewNeighborhood(property.neighborhood);
     setNewDescription(property.description || "");
     setNewImageUrl(property.image);
+    setNewImageUrls(property.images || [property.image]); // Load existing images or fallback to main image
     setNewSelectedAmenities(property.amenities || []);
     setNewParking(property.parking || "No Parking");
     setNewCooling(property.cooling || "Electric Fan");
@@ -5067,89 +5073,97 @@ export default function App() {
                   />
                 </div>
 
-                {/* Photo Upload Section */}
+                {/* Photo Upload Section - Multiple Images */}
                 <div className="flex flex-col space-y-2">
                   <label className="text-[10px] font-bold uppercase tracking-wider text-stone-600 flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-stone-700 font-bold">
                       <Camera className="h-4 w-4 text-pink-600" />
-                      {prefLanguage === "tagalog" ? "Litrato ng Tuluyan *" : "Establishment Photo *"}
+                      {prefLanguage === "tagalog" ? "Mga Litrato ng Tuluyan * (1 o higit pa)" : "Establishment Photos * (1 or more)"}
                     </span>
-                    {isCustomUpload && (
+                    {newImageUrls.length > 0 && (
                       <span className="text-[9px] bg-emerald-100 text-emerald-800 font-medium px-2 py-0.5 rounded-full flex items-center gap-1">
-                        <Check className="h-3 w-3" /> {prefLanguage === "tagalog" ? "Na-upload Na" : "Uploaded"}
+                        <Check className="h-3 w-3" /> {newImageUrls.length} {prefLanguage === "tagalog" ? "Litrato" : "Photo(s)"}
                       </span>
                     )}
                   </label>
 
-                  {/* Upload Box */}
-                  <div className="border-2 border-dashed border-stone-200 hover:border-pink-400 bg-stone-50/70 rounded-2xl p-4 transition-all text-center relative group">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      id="establishment-photo-upload"
-                      onChange={handleImageFileUpload}
-                      className="hidden"
-                    />
-
-                    {newImageUrl ? (
-                      <div className="space-y-3">
-                        <div className="relative aspect-video max-h-52 mx-auto rounded-xl overflow-hidden border border-stone-200 shadow-md group">
+                  {/* Uploaded Images Grid */}
+                  {newImageUrls.length > 0 && (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {newImageUrls.map((imageUrl, index) => (
+                        <div key={index} className="relative aspect-video rounded-xl overflow-hidden border border-stone-200 shadow-md group">
                           <img
-                            src={newImageUrl}
-                            alt="Uploaded Establishment"
+                            src={imageUrl}
+                            alt={`Photo ${index + 1}`}
                             className="w-full h-full object-cover"
                           />
-                          {isCustomUpload && (
-                            <div className="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm flex items-center gap-1">
-                              <Check className="h-3 w-3" /> {prefLanguage === "tagalog" ? "Tunay na Litrato" : "Real Establishment Photo"}
+                          {index === 0 && (
+                            <div className="absolute top-2 left-2 bg-pink-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                              {prefLanguage === "tagalog" ? "Main" : "Main"}
                             </div>
                           )}
                           <button
                             type="button"
                             onClick={() => {
-                              setNewImageUrl("");
-                              setIsCustomUpload(false);
-                              setUploadedFileName("");
+                              setNewImageUrls(prev => prev.filter((_, i) => i !== index));
                             }}
-                            className="absolute top-2 right-2 bg-stone-900/80 hover:bg-red-600 text-white p-1.5 rounded-lg transition-all cursor-pointer shadow-md"
+                            className="absolute top-2 right-2 bg-stone-900/80 hover:bg-red-600 text-white p-1.5 rounded-lg transition-all cursor-pointer shadow-md opacity-0 group-hover:opacity-100"
                             title="Remove Photo"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
+                          <div className="absolute bottom-2 right-2 bg-stone-900/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                            {index + 1}
+                          </div>
                         </div>
+                      ))}
+                    </div>
+                  )}
 
-                        {uploadedFileName && (
-                          <p className="text-[11px] font-mono text-stone-500 truncate max-w-xs mx-auto">
-                            📄 {uploadedFileName}
-                          </p>
-                        )}
+                  {/* Add Photo Button */}
+                  <div className="border-2 border-dashed border-stone-200 hover:border-pink-400 bg-stone-50/70 rounded-2xl p-4 transition-all text-center relative group">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      id="establishment-photo-upload"
+                      onChange={(e) => {
+                        const files = e.target.files;
+                        if (!files || files.length === 0) return;
 
-                        <label
-                          htmlFor="establishment-photo-upload"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-semibold rounded-xl cursor-pointer transition-all"
-                        >
-                          <Upload className="h-3.5 w-3.5 text-stone-600" />
-                          <span>{prefLanguage === "tagalog" ? "Palitan ang Litrato mula sa CP / Kamera" : "Change Photo from Device/Camera"}</span>
-                        </label>
+                        Array.from(files).forEach((file) => {
+                          const reader = new FileReader();
+                          reader.onloadend = () => {
+                            if (typeof reader.result === "string") {
+                              setNewImageUrls(prev => [...prev, reader.result as string]);
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                        });
+                        e.target.value = ""; // Reset input
+                      }}
+                      className="hidden"
+                    />
+
+                    <label
+                      htmlFor="establishment-photo-upload"
+                      className="flex flex-col items-center justify-center py-5 cursor-pointer space-y-2 group"
+                    >
+                      <div className="w-12 h-12 bg-pink-50 group-hover:bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center transition-all shadow-xs">
+                        <Plus className="h-6 w-6" />
                       </div>
-                    ) : (
-                      <label
-                        htmlFor="establishment-photo-upload"
-                        className="flex flex-col items-center justify-center py-5 cursor-pointer space-y-2 group"
-                      >
-                        <div className="w-12 h-12 bg-pink-50 group-hover:bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center transition-all shadow-xs">
-                          <Upload className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold text-stone-800 group-hover:text-pink-600 transition-colors">
-                            {prefLanguage === "tagalog" ? "Pindutin para mag-upload ng Tunay na Litrato ng Silid" : "Click to upload a Real Photo of the Room / Establishment"}
-                          </p>
-                          <p className="text-[10px] text-stone-400 mt-0.5">
-                            {prefLanguage === "tagalog" ? "Mula sa CP Gallery, File, o kumuha gamit ang Kamera (PNG, JPG, WEBP)" : "From Phone Gallery, File, or take with Camera (PNG, JPG, WEBP)"}
-                          </p>
-                        </div>
-                      </label>
-                    )}
+                      <div>
+                        <p className="text-xs font-bold text-stone-800 group-hover:text-pink-600 transition-colors">
+                          {newImageUrls.length === 0
+                            ? (prefLanguage === "tagalog" ? "Mag-upload ng Mga Litrato (Kahit Isang Litrato)" : "Upload Photos (At Least One Photo)")
+                            : (prefLanguage === "tagalog" ? "+ Magdagdag pa ng Litrato" : "+ Add More Photos")
+                          }
+                        </p>
+                        <p className="text-[10px] text-stone-400 mt-0.5">
+                          {prefLanguage === "tagalog" ? "Pumili ng maraming litrato mula sa Gallery o Kamera (PNG, JPG, WEBP)" : "Select multiple photos from Gallery or Camera (PNG, JPG, WEBP)"}
+                        </p>
+                      </div>
+                    </label>
                   </div>
 
                   {/* Optional Sample Presets Accordion / Fallback */}
@@ -5158,36 +5172,32 @@ export default function App() {
                       {prefLanguage === "tagalog" ? "Wala pang litrato? Pumili sa Halimbawang Sampol (Opsyonal)" : "No photo yet? Choose from Sample Examples (Optional)"}
                     </summary>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-2 border-t border-stone-100">
-                      {IMAGE_PRESETS.map((preset) => {
-                        const isSelected = newImageUrl === preset.url && !isCustomUpload;
-                        return (
-                          <div
-                            key={preset.url}
-                            onClick={() => {
-                              setNewImageUrl(preset.url);
-                              setIsCustomUpload(false);
-                              setUploadedFileName("");
-                            }}
-                            className={`relative aspect-video rounded-xl overflow-hidden border cursor-pointer transition-all ${isSelected ? "ring-2 ring-pink-500 border-transparent scale-[1.02]" : "border-stone-200 hover:border-stone-300"
-                              }`}
-                          >
-                            <img
-                              src={preset.url}
-                              alt={preset.label}
-                              className="w-full h-full object-cover"
-                              referrerPolicy="no-referrer"
-                            />
-                            <div className="absolute inset-x-0 bottom-0 bg-stone-900/60 p-1 text-[8px] text-white text-center font-medium truncate">
-                              {preset.label}
-                            </div>
-                            {isSelected && (
-                              <div className="absolute top-1 right-1 bg-gradient-to-r from-pink-500 to-blue-600 text-white rounded-full p-0.5 shadow-md">
-                                <Check className="h-2.5 w-2.5" />
-                              </div>
-                            )}
+                      {IMAGE_PRESETS.map((preset) => (
+                        <div
+                          key={preset.url}
+                          onClick={() => {
+                            if (!newImageUrls.includes(preset.url)) {
+                              setNewImageUrls(prev => [...prev, preset.url]);
+                            }
+                          }}
+                          className="relative aspect-video rounded-xl overflow-hidden border border-stone-200 hover:border-stone-300 cursor-pointer transition-all hover:scale-[1.02]"
+                        >
+                          <img
+                            src={preset.url}
+                            alt={preset.label}
+                            className="w-full h-full object-cover"
+                            referrerPolicy="no-referrer"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 bg-stone-900/60 p-1 text-[8px] text-white text-center font-medium truncate">
+                            {preset.label}
                           </div>
-                        );
-                      })}
+                          {newImageUrls.includes(preset.url) && (
+                            <div className="absolute top-1 right-1 bg-gradient-to-r from-pink-500 to-blue-600 text-white rounded-full p-0.5 shadow-md">
+                              <Check className="h-2.5 w-2.5" />
+                            </div>
+                          )}
+                        </div>
+                      ))}
                     </div>
                   </details>
                 </div>
