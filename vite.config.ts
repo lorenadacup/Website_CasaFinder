@@ -12,8 +12,18 @@ export default defineConfig(() => {
       },
     },
     build: {
-      // Support older Android browsers (Chrome 60+, Android 7+)
-      target: ['es2015', 'chrome60', 'firefox60', 'safari11'],
+      // Support modern mobile browsers (Chrome 90+, Safari 14+, Android 9+)
+      target: ['es2020', 'chrome90', 'firefox88', 'safari14', 'edge90'],
+      sourcemap: false,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom'],
+            'motion-vendor': ['motion'],
+            'map-vendor': ['leaflet'],
+          },
+        },
+      },
     },
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
